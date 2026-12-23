@@ -1,0 +1,19 @@
+requirement: nis2:art23-4-b
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-5-b
+  locator: art. 25, comma 5, lettera b)
+  relation: implements
+  text:
+    language: it
+    verbatim: senza ingiustificato ritardo, e comunque entro 72 ore da quando sono venuti a conoscenza
+      dell'incidente significativo, una notifica dell'incidente che, ove possibile, aggiorni le informazioni
+      di cui alla lettera a) e indichi una valutazione iniziale dell'incidente significativo, comprensiva
+      della sua gravità e del suo impatto, nonché, ove disponibili, gli indicatori di compromissione
+    source: it-nis-decree
+    source_locator: art. 25, comma 5, lettera b)
+  summary:
+    language: en
+    text: An incident notification within 72 hours, with a first assessment and any indicators of
+      compromise.
+    origin: machine

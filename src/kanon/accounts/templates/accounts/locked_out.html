@@ -1,0 +1,20 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Too many failed logins" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Too many failed logins" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            Kanon checks no password for this email address, or from this network address, until
+            {{ minutes }} minutes after the last failed login. This page is the same whether or not
+            the email address has an account.
+        {% endblocktranslate %}
+    </p>
+    <p>
+        {% blocktranslate trimmed %}
+            Try again later, or ask staff to lift the lockout.
+        {% endblocktranslate %}
+    </p>
+{% endblock content %}

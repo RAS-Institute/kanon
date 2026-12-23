@@ -1,0 +1,176 @@
+# Kanon in production, on one machine (deploy/RUNBOOK.md). Every setting comes from deploy/.env;
+# a missing one stops `docker compose` before it starts anything.
+#
+# The memory limits add up to 5.5 GB, for a machine with 6 GB. What a container writes to its
+# tmpfs counts towards its limit.
+name: kanon
+
+x-service: &service
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
+x-kanon: &kanon
+  <<: *service
+  image: kanon:${KANON_VERSION:?set it in deploy/.env}
+  build:
+    context: ..
+  # Without an init process, a shell still at `check_schema` ignores the signal to stop, and Docker
+  # waits out the whole grace period.
+  init: true
+  environment:
+    KANON_ENV: production
+    KANON_SECRET_KEY: ${KANON_SECRET_KEY:?set it in deploy/.env}
+    KANON_FERNET_KEY: ${KANON_FERNET_KEY:?set it in deploy/.env}
+    KANON_ALLOWED_HOSTS: ${KANON_ALLOWED_HOSTS:?set it in deploy/.env}
+    KANON_DATABASE_URL: postgresql://kanon:${KANON_DB_PASSWORD:?set it in deploy/.env}@db:5432/kanon
+    KANON_MEDIA_ROOT: /var/lib/kanon/media
+    # Empty means the default (src/kanon/config/settings.py).
+    KANON_AI_RESIDENCY: ${KANON_AI_RESIDENCY:-}
+    KANON_UPLOAD_MAX_BYTES: ${KANON_UPLOAD_MAX_BYTES:-}
+    KANON_MAX_DOCUMENTS_PER_ORGANISATION: ${KANON_MAX_DOCUMENTS_PER_ORGANISATION:-}
+    KANON_PARSE_MEMORY_LIMIT_BYTES: ${KANON_PARSE_MEMORY_LIMIT_BYTES:-}
+  volumes:
+    - media:/var/lib/kanon/media
+  depends_on:
+    db: { condition: service_healthy }
+
+services:
+  web:
+    <<: *kanon
+    # `check_schema` refuses a database this version does not know: migrating is a step of the
+    # runbook, after a backup, and never happens by itself.
+    #
+    # Gunicorn listens only on this container's address in the network `edge`, which no other
+    # container joins: Kanon believes what the reverse proxy says of a client's address
+    # (docs/THREAT_MODEL.md), so nothing but the proxy may reach it. Its control socket would need
+    # a writable home directory, and nothing here uses it.
+    command:
+      - sh
+      - -c
+      - >-
+        python manage.py check_schema &&
+        exec gunicorn kanon.config.wsgi --bind kanon-web:8000 --workers 2 --threads 4
+        --graceful-timeout 30 --no-control-socket
+    networks:
+      backend:
+      edge: { aliases: [kanon-web] }
+    ports:
+      - "127.0.0.1:${KANON_HTTP_PORT:-8000}:8000"
+    # Uploads above 2.5 MB, and what gunicorn keeps of its own.
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    mem_limit: 1g
+    # A stopping gunicorn finishes the requests it has begun, for as long as its
+    # --graceful-timeout. Docker would kill it after ten seconds.
+    stop_grace_period: 35s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import os, urllib.request as u;
+          host = os.environ["KANON_ALLOWED_HOSTS"].split(",")[0].strip().lstrip(".");
+          u.urlopen(u.Request("http://kanon-web:8000/healthz", headers={"Host": host}), timeout=5)
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      start_interval: 2s
+
+  worker:
+    <<: *kanon
+    command: ["sh", "-c", "python manage.py check_schema && exec python manage.py procrastinate worker"]
+    networks: [backend, outbound]
+    # The fonts of a PDF report while it is laid out.
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    # Half a gigabyte more than KANON_PARSE_MEMORY_LIMIT_BYTES. One job runs at a time.
+    mem_limit: 2560m
+    # A stopping worker finishes its job. One that takes longer is killed, and the next worker
+    # takes the job up again.
+    stop_grace_period: 2m
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import os, psycopg;
+          assert psycopg.connect(os.environ["KANON_DATABASE_URL"], connect_timeout=5).execute(
+          "SELECT 1 FROM procrastinate_workers WHERE last_heartbeat > now() - interval '30 seconds'"
+          ).fetchone()
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      start_interval: 2s
+
+  db:
+    <<: *service
+    image: pgvector/pgvector:1.0.0-pg17-trixie@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    # As this user from the start, the image needs no capability to change to it.
+    user: postgres
+    environment:
+      POSTGRES_DB: kanon
+      POSTGRES_USER: kanon
+      POSTGRES_PASSWORD: ${KANON_DB_PASSWORD:?set it in deploy/.env}
+    networks: [backend]
+    volumes:
+      - db:/var/lib/postgresql/data
+    tmpfs: ["/tmp:size=64m,mode=1777", "/var/run/postgresql:size=1m,mode=1777"]
+    mem_limit: 512m
+    stop_grace_period: 1m
+    healthcheck:
+      # Over TCP: while a new database is being set up, the server answers on its socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kanon", "-d", "kanon"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 1s
+
+  # The bundled embedding model (docs/model-providers.md). The image is the one of
+  # docker-compose.dev.yml, and deploy/fetch-model.sh fetches the same model at the same commit
+  # (tests/deploy/test_pins.py compares them).
+  #
+  # Kanon does not see a change of either: the model's name stays the same, so vectors of the old
+  # and the new one would share an embedding space, which must never happen. A version of Kanon
+  # that changes one must have the operator make and activate a new profile, which gives a new
+  # space (docs/OPERATIONS.md, "Switching the embedding model").
+  #
+  # Given a directory, the server asks the Hugging Face Hub for nothing; it has no usage statistics
+  # to switch off; and its only network has no way out.
+  inference:
+    <<: *service
+    profiles: [local-model]
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f
+    user: "10001:10001"
+    command: ["--model-id", "/model", "--hostname", "0.0.0.0", "--port", "8080"]
+    networks: [backend]
+    volumes:
+      - type: bind
+        source: ${KANON_MODEL_DIR:-/srv/kanon/model}
+        target: /model
+        read_only: true
+        bind: { create_host_path: false }
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5m
+      start_interval: 2s
+
+networks:
+  # No way out, for the database and the model.
+  backend: { internal: true }
+  # `web` and the worker call a model behind an API. Each has a network of its own, so that the
+  # worker, which reads uploaded files, does not reach `web` either.
+  edge:
+  outbound:
+
+volumes:
+  db:
+  media:

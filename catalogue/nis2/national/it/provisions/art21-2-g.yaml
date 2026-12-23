@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-g
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-g
+  locator: art. 24, comma 2, lettera g)
+  relation: implements
+  text:
+    language: it
+    verbatim: pratiche di igiene di base e di formazione in materia di sicurezza informatica
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera g)
+  summary:
+    language: en
+    text: Requires basic cyber hygiene practices and cybersecurity training.
+    origin: machine

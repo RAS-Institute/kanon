@@ -1,0 +1,50 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Gold sets" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Gold sets" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            A gold set holds the passages people marked as evidence without seeing what Kanon proposes. Kanon's
+            ranking is measured against it.
+        {% endblocktranslate %}
+    </p>
+    {% if can_create %}
+        <p>
+            <a href="{% url 'evaluation:create' %}">{% translate "Create a gold set" %}</a>
+        </p>
+    {% endif %}
+    {% if can_import %}
+        <p>
+            <a href="{% url 'evaluation:import' %}">{% translate "Import an exported gold set" %}</a>
+        </p>
+    {% endif %}
+    {% if gold_sets %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Name" %}</th>
+                    <th scope="col">{% translate "Catalogue version" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Created" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for gold_set in gold_sets %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'evaluation:gold-set' gold_set.public_id %}">{{ gold_set.name }}</a>
+                        </td>
+                        <td>{{ gold_set.catalogue_version }}</td>
+                        <td>{{ gold_set.get_state_display }}</td>
+                        <td>{{ gold_set.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No gold set has been created yet." %}</p>
+    {% endif %}
+{% endblock content %}

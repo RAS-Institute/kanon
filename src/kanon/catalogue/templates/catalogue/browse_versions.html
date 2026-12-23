@@ -1,0 +1,27 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Catalogue" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Catalogue" %}</h1>
+    {% if versions %}
+        <ul>
+            {% for version, layers in versions %}
+                <li>
+                    <a href="{% url 'catalogue:browse-version' version.framework version.version %}">{{ version }}</a>
+                    {% if layers %}
+                        ·
+                        {% translate "national layers:" %}
+                        {% for layer in layers %}
+                            {{ layer.member_state }} {{ layer.version }}
+                            {% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>{% translate "No catalogue version has been published yet." %}</p>
+    {% endif %}
+{% endblock content %}

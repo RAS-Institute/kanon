@@ -1,0 +1,14 @@
+key: nis2:art23-4-trust
+locator:
+  article: '23'
+  paragraph: '4'
+  subparagraph: '2'
+title: Incident notification by trust service providers within 24 hours
+text:
+  language: en
+  verbatim: By way of derogation from the first subparagraph, point (b), a trust service provider
+    shall, with regard to significant incidents that have an impact on the provision of its trust
+    services, notify the CSIRT or, where applicable, the competent authority, without undue delay
+    and in any event within 24 hours of becoming aware of the significant incident.
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 23(4), second subparagraph

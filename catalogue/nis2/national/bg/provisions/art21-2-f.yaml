@@ -1,0 +1,16 @@
+requirement: nis2:art21-2-f
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-6
+  locator: чл. 22, ал. 2, т. 6
+  relation: implements
+  text:
+    language: bg
+    verbatim: политики и процедури за оценяване на ефективността на мерките за управление на риска
+      в областта на киберсигурността
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 6
+  summary:
+    language: en
+    text: Requires policies and procedures to assess how effective the risk-management measures are.
+    origin: machine

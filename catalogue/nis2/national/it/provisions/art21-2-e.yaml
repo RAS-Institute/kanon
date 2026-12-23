@@ -1,0 +1,17 @@
+requirement: nis2:art21-2-e
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-e
+  locator: art. 24, comma 2, lettera e)
+  relation: implements
+  text:
+    language: it
+    verbatim: sicurezza dell'acquisizione, dello sviluppo e della manutenzione dei sistemi informativi
+      e di rete, ivi comprese la gestione e la divulgazione delle vulnerabilità
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera e)
+  summary:
+    language: en
+    text: Requires security in acquiring, developing and maintaining systems, including handling and
+      disclosing vulnerabilities.
+    origin: machine

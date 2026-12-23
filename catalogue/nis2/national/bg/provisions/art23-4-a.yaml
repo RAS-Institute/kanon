@@ -1,0 +1,17 @@
+requirement: nis2:art23-4-a
+member_state: BG
+provisions:
+- key: bg:zks:art23-5-1
+  locator: чл. 23, ал. 5, т. 1
+  relation: implements
+  text:
+    language: bg
+    verbatim: до 24 часа след установяването на значителен инцидент - ранно предупреждение, в което,
+      когато е приложимо, се посочва дали се предполага, че значителният инцидент се дължи на незаконосъобразни
+      или злонамерени действия и дали би могъл да има трансгранично въздействие
+    source: bg-zks
+    source_locator: чл. 23, ал. 5, т. 1
+  summary:
+    language: en
+    text: An early warning within 24 hours of establishing a significant incident.
+    origin: machine

@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-b
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-2
+  locator: чл. 22, ал. 2, т. 2
+  relation: implements
+  text:
+    language: bg
+    verbatim: действия при инцидент
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 2
+  summary:
+    language: en
+    text: Requires measures for handling incidents.
+    origin: machine

@@ -1,0 +1,15 @@
+requirement: nis2:art23-4-c
+member_state: BG
+provisions:
+- key: bg:zks:art23-5-3
+  locator: чл. 23, ал. 5, т. 3
+  relation: implements
+  text:
+    language: bg
+    verbatim: по искане на СЕРИКС - междинен доклад, съдържащ актуализирана информация за инцидента
+    source: bg-zks
+    source_locator: чл. 23, ал. 5, т. 3
+  summary:
+    language: en
+    text: An intermediate report when the sectoral incident response team asks for one.
+    origin: machine

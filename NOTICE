@@ -1,0 +1,22 @@
+Kanon
+Copyright 2026 RAS Institute
+
+Licensed under the EUPL v. 1.2 (see LICENSE).
+
+Third-party material distributed with Kanon is listed below with its version, source and
+licence. Texts reused in the requirement catalogue are attributed in catalogue/NOTICE.
+
+htmx 2.0.11
+  File:    src/kanon/web/static/web/htmx.min.js (dist/htmx.min.js of the npm package, unmodified)
+  Source:  https://registry.npmjs.org/htmx.org/-/htmx.org-2.0.11.tgz
+  SHA-256: d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717
+  Licence: BSD Zero Clause License (0BSD)
+
+DejaVu Sans Condensed 2.37 (Regular and Bold), embedded in the PDF gap report
+  Files:   src/kanon/reports/fonts/DejaVuSansCondensed.ttf and DejaVuSansCondensed-Bold.ttf
+           (ttf/ of the release archive, unmodified)
+  Source:  https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip
+  SHA-256: 8550cd5ca1acb65a8fc7877c46939cd0b4d909f8e7bc1e24716873d918c5e549 (Regular)
+           38098d0b8edd8430a0f53fb2831b5d36037563a998a620d3c87a4d7591766d20 (Bold)
+  Licence: Bitstream Vera Fonts licence, with the Arev Fonts and AMSFonts notices; DejaVu's own
+           changes are in the public domain. Full text: src/kanon/reports/fonts/LICENSE

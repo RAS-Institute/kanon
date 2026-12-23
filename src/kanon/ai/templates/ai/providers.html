@@ -1,0 +1,75 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Providers" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Providers" %}</h1>
+    {% include "ai/_nav.html" %}
+    <p>
+        {% translate "A provider's region is the operator's declaration of where its endpoint is hosted. Kanon cannot check it; the residency policy relies on it." %}
+    </p>
+    {% if providers %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Name" %}</th>
+                    <th scope="col">{% translate "Wire format" %}</th>
+                    <th scope="col">{% translate "Base URL" %}</th>
+                    <th scope="col">{% translate "Declared region" %}</th>
+                    <th scope="col">{% translate "Declared by" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for provider in providers %}
+                    <tr>
+                        <td>{{ provider.name }}</td>
+                        <td>{{ provider.get_adapter_kind_display }}</td>
+                        <td>
+                            <code>{{ provider.base_url }}</code>
+                        </td>
+                        <td>{{ provider.get_region_display }}</td>
+                        <td>
+                            {% if provider.region_attested_by %}
+                                {{ provider.region_attested_by.email }}, {{ provider.region_attested_at|date:"Y-m-d H:i" }}
+                            {% else %}
+                                {% translate "The operator, at the command line" %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if provider.is_enabled %}
+                                {% translate "Enabled" %}
+                            {% else %}
+                                {% translate "Disabled" %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'ai:edit-provider' provider.public_id %}">{% translate "Edit" %}</a>
+                            <a href="{% url 'ai:attest-region' provider.public_id %}">{% translate "Declare region" %}</a>
+                            {% if provider.is_enabled %}
+                                <form method="post"
+                                      action="{% url 'ai:disable-provider' provider.public_id %}">
+                                    {% csrf_token %}
+                                    <button type="submit">{% translate "Disable" %}</button>
+                                </form>
+                            {% else %}
+                                <form method="post"
+                                      action="{% url 'ai:enable-provider' provider.public_id %}">
+                                    {% csrf_token %}
+                                    <button type="submit">{% translate "Enable" %}</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No provider is configured yet." %}</p>
+    {% endif %}
+    <p>
+        <a href="{% url 'ai:add-provider' %}">{% translate "Add a provider" %}</a>
+    </p>
+{% endblock content %}

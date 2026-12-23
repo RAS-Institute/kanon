@@ -1,0 +1,18 @@
+requirement: nis2:art23-4-e
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-5-e
+  locator: art. 25, comma 5, lettera e)
+  relation: implements
+  text:
+    language: it
+    verbatim: in caso di incidente in corso al momento della trasmissione della relazione finale di
+      cui alla lettera d), una relazione mensile sui progressi e una relazione finale entro un mese
+      dalla conclusione della gestione dell'incidente.
+    source: it-nis-decree
+    source_locator: art. 25, comma 5, lettera e)
+  summary:
+    language: en
+    text: A monthly progress report while the incident lasts, then a final report within one month
+      of the end of its handling.
+    origin: machine

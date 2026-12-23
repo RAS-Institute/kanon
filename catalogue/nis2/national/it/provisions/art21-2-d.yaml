@@ -1,0 +1,18 @@
+requirement: nis2:art21-2-d
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-d
+  locator: art. 24, comma 2, lettera d)
+  relation: implements
+  text:
+    language: it
+    verbatim: sicurezza della catena di approvvigionamento, ivi compresi gli aspetti relativi alla
+      sicurezza riguardanti i rapporti tra ciascun soggetto e i suoi diretti fornitori o fornitori
+      di servizi
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera d)
+  summary:
+    language: en
+    text: Requires supply chain security, covering the relations with direct suppliers and service
+      providers.
+    origin: machine

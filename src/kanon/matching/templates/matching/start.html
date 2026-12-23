@@ -1,0 +1,102 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Start an assessment run" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'matching:runs' %}">{% translate "All assessment runs" %}</a>
+    </p>
+    <h1>{% translate "Start an assessment run" %}</h1>
+    {{ form.non_field_errors }}
+    {{ form.catalogue_version.errors }}
+    {% if not versions %}
+        <p>{% translate "No catalogue version is published, so no run can start." %}</p>
+    {% else %}
+        <form method="get">
+            <label for="catalogue-version">{% translate "Catalogue version" %}</label>
+            <select id="catalogue-version" name="catalogue_version">
+                {% for each in versions %}
+                    <option value="{{ each.pk }}"
+                            {% if each.pk == version.pk %}selected{% endif %}>{{ each }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">{% translate "Choose this version" %}</button>
+        </form>
+        <form method="post" action="{% url 'matching:start' %}">
+            {% csrf_token %}
+            {{ form.catalogue_version }}
+            <p>
+                {% blocktranslate trimmed with version=version %}
+                    The run ranks passages against catalogue version {{ version }}.
+                {% endblocktranslate %}
+            </p>
+            <div>
+                {{ form.name.label_tag }}
+                {{ form.name.errors }}
+                {{ form.name }}
+            </div>
+            <fieldset>
+                <legend>{{ form.member_states.label }}</legend>
+                {{ form.member_states.errors }}
+                {% if form.member_states.field.choices %}
+                    {{ form.member_states }}
+                {% else %}
+                    <p>{% translate "No Member State has a published national layer on this version." %}</p>
+                {% endif %}
+            </fieldset>
+            <fieldset>
+                <legend>{{ form.documents.label }}</legend>
+                {{ form.documents.errors }}
+                {% for row in documents %}
+                    <div>
+                        <input type="checkbox"
+                               name="documents"
+                               value="{{ row.document.pk }}"
+                               id="document-{{ row.document.pk }}"
+                               {% if not row.selectable %}disabled{% elif row.document.pk|stringformat:"s" in chosen_documents %}checked{% endif %}>
+                        <label for="document-{{ row.document.pk }}">{{ row.document.title }}</label>
+                        <span class="help">
+                            {% if row.progress is None %}
+                                {% translate "Cannot be embedded: no embedding model is active." %}
+                            {% elif row.selectable %}
+                                {% blocktranslate trimmed count counter=row.progress.passages %}
+                                    Embedded: {{ counter }} passage.
+                                {% plural %}
+                                    Embedded: {{ counter }} passages.
+                                {% endblocktranslate %}
+                            {% elif row.failure %}
+                                {% blocktranslate trimmed with embedded=row.progress.embedded passages=row.progress.passages %}
+                                    Embedding failed: {{ embedded }} of {{ passages }} passages are embedded.
+                                {% endblocktranslate %}
+                                {{ row.failure.reason }}
+                                {% if row.failure.given_up %}
+                                    <button type="submit"
+                                            form="embed-again-{{ row.document.pk }}">{% translate "Embed again" %}</button>
+                                {% else %}
+                                    {% translate "Kanon tries again by itself every few minutes." %}
+                                {% endif %}
+                            {% else %}
+                                {% blocktranslate trimmed with embedded=row.progress.embedded passages=row.progress.passages %}
+                                    Not yet embedded: {{ embedded }} of {{ passages }} passages. It can be chosen once every passage is.
+                                {% endblocktranslate %}
+                            {% endif %}
+                        </span>
+                    </div>
+                {% empty %}
+                    <p>{% translate "No document is ready. Upload documents and wait until they are read." %}</p>
+                {% endfor %}
+            </fieldset>
+            <button type="submit">{% translate "Start the run" %}</button>
+        </form>
+        {% for row in documents %}
+            {% if row.failure.given_up %}
+                <form method="post"
+                      id="embed-again-{{ row.document.pk }}"
+                      action="{% url 'matching:retry-embedding' row.document.public_id %}">
+                    {% csrf_token %}
+                </form>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endblock content %}

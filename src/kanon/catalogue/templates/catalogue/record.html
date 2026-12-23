@@ -1,0 +1,158 @@
+{% extends "web/base.html" %}
+{% load i18n relations %}
+{% block title %}
+    {{ record.key }} · {% translate "Catalogue validation" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'catalogue:validation-version' catalogue.framework catalogue.version %}">{{ catalogue }}</a>
+    </p>
+    <h1>{{ kind.label }} <code>{{ record.key }}</code></h1>
+    <p>
+        {% translate "Validation state:" %} <strong>{{ state.label }}</strong>
+    </p>
+    {% if can_decide %}
+        <form method="post" class="decision">
+            {% csrf_token %}
+            {{ form.content_hash }}
+            {{ form.source_hash }}
+            <button type="submit"
+                    name="verdict"
+                    value="accepted"
+                    accesskey="a"
+                    autofocus>{% translate "Accept and next" %}</button>
+            <div>
+                <label for="{{ form.note.id_for_label }}">{{ form.note.label }}</label>
+                {{ form.note }}
+                <p class="help">{{ form.note.help_text }}</p>
+            </div>
+            <button type="submit"
+                    name="verdict"
+                    value="rejected"
+                    accesskey="r">{% translate "Reject and next" %}</button>
+        </form>
+    {% else %}
+        <p class="notice">
+            {% blocktranslate trimmed %}
+                You uploaded an import of this version, so you cannot validate its records. Another validator must
+                sign them off.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    {% if kind == "national_provision" %}
+        <div class="side-by-side">
+            <section>
+                <h2>{% translate "EU requirement" %}</h2>
+                {% include "catalogue/_quotation.html" with quoted=record.requirement heading=record.requirement.title %}
+            </section>
+            <section>
+                <h2>
+                    {% blocktranslate with member_state=record.layer_version.member_state %}National provision ({{ member_state }}){% endblocktranslate %}
+                </h2>
+                <p>
+                    {% translate "Relation:" %} {{ record.relation|relation_label }}
+                    {% if record.locator %}· {{ record.locator }}{% endif %}
+                </p>
+                {% if record.source %}
+                    {% include "catalogue/_quotation.html" with quoted=record heading="" %}
+                {% else %}
+                    <p>{% translate "No implementing provision was found." %}</p>
+                    <p>{{ record.note }}</p>
+                {% endif %}
+            </section>
+        </div>
+    {% else %}
+        {% if kind == "evidence_example" %}
+            <p>
+                {% translate "Example of evidence for" %}
+                <a href="{% url 'catalogue:record' catalogue.framework catalogue.version 'requirement' record.requirement.key %}">{{ record.requirement.key }}</a>
+                · {% translate "Guidance section:" %} {{ record.guidance_section }}
+                · {% translate "Applicability:" %} {{ record.applicability }}
+            </p>
+            {% include "catalogue/_quotation.html" with quoted=record heading="" %}
+        {% else %}
+            {% include "catalogue/_quotation.html" with quoted=record heading=record.title %}
+        {% endif %}
+    {% endif %}
+    {% if record.source %}
+        <h2>{% translate "The quotation in its source" %}</h2>
+        {% if excerpt %}
+            <blockquote class="excerpt" lang="{{ record.source.language }}">
+                {% if excerpt.cut_before %}…{% endif %}{{ excerpt.before }}<mark>{{ excerpt.quotation }}</mark>{{ excerpt.after }}{% if excerpt.cut_after %}…{% endif %}
+            </blockquote>
+        {% else %}
+            <p>{% translate "The source's snapshot is not stored, so the quotation cannot be shown in context." %}</p>
+        {% endif %}
+        <h2>{% translate "Source" %}</h2>
+        <dl>
+            <dt>{% translate "Title" %}</dt>
+            <dd>
+                {{ record.source.title }}
+            </dd>
+            <dt>{% translate "Identifier" %}</dt>
+            <dd>
+                {{ record.source.identifier }}
+            </dd>
+            <dt>{% translate "Link" %}</dt>
+            <dd>
+                <a href="{{ record.source.url }}" rel="noreferrer">{{ record.source.url }}</a>
+            </dd>
+            <dt>{% translate "Fetched" %}</dt>
+            <dd>
+                {{ record.source.fetched_at|date:"Y-m-d" }}
+            </dd>
+            <dt>{% translate "Snapshot SHA-256" %}</dt>
+            <dd>
+                <code>{{ record.source.snapshot_sha256 }}</code>
+            </dd>
+        </dl>
+    {% endif %}
+    {% if record.summary %}
+        <aside class="not-legal-text">
+            <h2>{% translate "Summary (not legal text)" %}</h2>
+            <p>
+                {% if record.summary_origin == "machine" %}
+                    {% translate "Written by a machine. It is not the provision and is never used for matching." %}
+                {% else %}
+                    {% translate "Written by a person. It is not the provision and is never used for matching." %}
+                {% endif %}
+            </p>
+            <p lang="{{ record.summary_language }}">{{ record.summary }}</p>
+        </aside>
+    {% endif %}
+    <h2>{% translate "Decision history" %}</h2>
+    {% if history %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "When" %}</th>
+                    <th scope="col">{% translate "Validator" %}</th>
+                    <th scope="col">{% translate "Verdict" %}</th>
+                    <th scope="col">{% translate "Note" %}</th>
+                    <th scope="col">{% translate "Text" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for decision in history %}
+                    <tr>
+                        <td>{{ decision.created_at|date:"Y-m-d H:i" }}</td>
+                        <td>{{ decision.validator.email }}</td>
+                        <td>{{ decision.get_verdict_display }}</td>
+                        <td>{{ decision.note }}</td>
+                        <td>
+                            {% if decision.content_hash == reading.content_hash and decision.source_hash == reading.source_hash %}
+                                {% translate "This text" %}
+                            {% elif decision.content_hash == reading.content_hash %}
+                                {% translate "This text against an earlier form of its source; no longer applies" %}
+                            {% else %}
+                                {% translate "An earlier text; no longer applies" %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No decision yet." %}</p>
+    {% endif %}
+{% endblock content %}

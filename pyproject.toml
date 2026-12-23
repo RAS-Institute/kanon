@@ -1,0 +1,576 @@
+[project]
+name = "kanon"
+version = "0.1.0a1"
+description = "Maps an organisation's own documents to the requirements of EU cybersecurity law, with a person deciding what counts as evidence."
+readme = "README.md"
+license = "EUPL-1.2"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "argon2-cffi>=25.1,<26",
+    "cryptography>=51.0,<52",
+    "django>=5.2,<5.3",
+    "django-axes>=9.1,<10",
+    "django-ninja>=1.4,<2",
+    "gunicorn>=27.0,<28",
+    "httpx>=0.28,<0.30",
+    "markdown-it-py>=4.3,<5",
+    "pgvector>=0.4,<0.5",
+    "procrastinate[django]>=3.12,<4",
+    "psycopg[binary]>=3.3,<4",
+    "pydantic>=2.14,<3",
+    "pypdf>=7.4,<8",
+    "python-docx>=1.2,<2",
+    "pyyaml>=6.0.4,<7",
+    "weasyprint>=70.0,<71",
+    "whitenoise>=6.12,<7",
+]
+
+[project.scripts]
+kanon = "kanon.cli.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["kanon", "kanon_catalogue"]
+
+[dependency-groups]
+dev = [
+    "deptry>=0.25.1",
+    "django-stubs>=5.2,<5.3",
+    "djlint>=1.54.8",
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pip-audit>=2.10.1",
+    "pylint>=4.2.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-django>=4.14",
+    "respx>=0.23.1",
+    "ruff>=0.17.7",
+    "vulture>=2.16",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+extend-exclude = ["**/migrations/**"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "SIM", "C4", "C90", "PL", "S", "ARG", "ERA", "RET",
+    "PTH", "TID", "DJ", "T20", "PERF", "BLE", "FBT", "A", "DTZ", "TRY", "RUF",
+]
+
+[tool.ruff.lint.isort]
+# Test modules import shared helpers as `tests.factories`; sort them with Kanon's own imports.
+known-first-party = ["tests"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-branches = 10
+max-statements = 40
+max-returns = 5
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, and compare against literal expected values.
+"tests/**" = ["S101", "PLR2004"]
+# The one module allowed to mark a string safe (docs/ARCHITECTURE.md section 8; see the banned API
+# below).
+"src/kanon/web/safe.py" = ["TID251"]
+# Vulture's allowlist marks a name as used by a bare expression statement; that is its format.
+"vulture_allowlist.py" = ["B018"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# The whole module: mark_safe, SafeString and SafeData all switch autoescaping off.
+"django.utils.safestring".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+# The same names re-exported by django.utils.html, and the `safe` filters as functions.
+"django.utils.html.mark_safe".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+"django.utils.html.SafeString".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+"django.utils.html.html_safe".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+"django.utils.html.SafeData".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+"django.template.defaultfilters.safe".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+"django.template.defaultfilters.safeseq".msg = "Switches autoescaping off; only kanon.web.safe may use it."
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+files = ["src", "tests"]
+mypy_path = "src"
+explicit_package_bases = true
+exclude = ["/migrations/"]
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+# The plugin imports the settings module, which reads the KANON_* environment variables;
+# scripts/gate.sh supplies the development values from .env.example for any that are unset.
+django_settings_module = "kanon.config.settings"
+
+[tool.vulture]
+paths = ["src", "vulture_allowlist.py"]
+min_confidence = 60
+# Django reads every upper-case name in the settings module with getattr, so vulture would
+# report each one as unused.
+exclude = ["*/migrations/*", "src/kanon/config/settings.py"]
+# Registration decorators: the framework calls what they register, so no caller is visible.
+# Each hides a current finding; add another only when it is first needed.
+ignore_decorators = [
+    "@admin.register",
+    "@register.filter",
+    "@api.*", "@router.*",
+    "@app.task",
+    "@model_validator",
+]
+# Names Django or pydantic calls or reads by convention. Each hides a current finding, except
+# four that are always allowed (Meta, Migration, urlpatterns, default_auto_field). Every name
+# here hides any dead code of that name in the whole repository, so add one only when it
+# is first needed.
+ignore_names = [
+    "Meta", "Migration", "urlpatterns", "app_name", "default_auto_field",
+    "abstract", "constraints",
+    "list_display", "list_filter", "search_fields",
+    "template_name", "success_url", "get_initial", "test_func",
+    "USERNAME_FIELD", "REQUIRED_FIELDS", "EMAIL_FIELD",
+    "add_arguments", "handle", "help", "Command",
+    "default_manager_name",
+    "add_form", "fieldsets", "add_fieldsets",
+    "application",
+    "has_add_permission", "has_change_permission", "has_delete_permission",
+    "model_config",
+]
+
+[tool.pylint.main]
+ignore-paths = [".*/migrations/.*"]
+recursive = true
+disable = ["all"]
+enable = ["duplicate-code"]
+score = false
+reports = false
+
+[tool.pylint.similarities]
+# min-similarity-lines is passed per invocation by scripts/gate.sh: 6 for src/, 12 for tests/.
+ignore-imports = true
+ignore-signatures = true
+ignore-comments = true
+ignore-docstrings = true
+
+[tool.importlinter]
+root_packages = ["kanon", "kanon_catalogue"]
+include_external_packages = true
+# Imports made only for annotations do not run, so they create no dependency at run time.
+exclude_type_checking_imports = true
+
+[[tool.importlinter.contracts]]
+name = "kanon_catalogue is pure Python: it imports neither Django nor kanon"
+type = "forbidden"
+source_modules = ["kanon_catalogue"]
+forbidden_modules = ["django", "kanon"]
+
+# docs/ARCHITECTURE.md section 4, app table. Exhaustive: an app the layers do not place breaks the
+# contract, so a new app is constrained from its first commit. Only the CLI, which is a client of
+# the server and not one of its apps, stands outside; its own contract is below. Widening a contract
+# is an owner decision.
+#
+# Apps depend downward only. Siblings joined by `|` import neither each other: `catalogue` knows
+# no organisation's documents, `documents` calls no model, `ai` knows no requirement or passage.
+# Only `config` imports `evaluation`, so no organisation's screen reaches it. `web` (shared view
+# mixins) and `api` (token authentication) sit under the apps whose entry points use them;
+# `config` composes every app's urls and routes.
+[[tool.importlinter.contracts]]
+name = "Kanon apps import only the apps below them in the app table"
+type = "layers"
+containers = ["kanon"]
+layers = [
+    "config",
+    "evaluation",
+    "reports",
+    "matching",
+    "catalogue | documents | ai",
+    "web | api",
+    "accounts",
+    "audit",
+]
+exhaustive = true
+exhaustive_ignores = ["cli"]
+# The account screens use the shared web mixins like every other app's views; web in turn
+# resolves the organisation through accounts. The admin and form modules below web take their
+# base classes from web.django_bases, and the account views report an invalid form through
+# web.posted_forms; neither imports a Kanon app (contract below).
+ignore_imports = [
+    "kanon.accounts.views -> kanon.web.mixins",
+    "kanon.accounts.views -> kanon.web.posted_forms",
+    "kanon.accounts.admin -> kanon.web.django_bases",
+    "kanon.accounts.forms -> kanon.web.django_bases",
+    "kanon.audit.admin -> kanon.web.django_bases",
+]
+
+# The base classes of every app's admin, forms and views, and the one report of an
+# invalid posted form, are importable from any app because they import nothing of Kanon's.
+[[tool.importlinter.contracts]]
+name = "web.django_bases and web.posted_forms import Django only, no Kanon module"
+type = "forbidden"
+source_modules = ["kanon.web.django_bases", "kanon.web.posted_forms"]
+forbidden_modules = ["kanon.*", "kanon_catalogue"]
+
+# docs/ARCHITECTURE.md section 4: the audit log is written only through kanon.audit.services.record.
+# Other modules call record (an indirect import of the model, through services), never the model.
+# The audit admin imports the model to list events and refuses add, change and delete.
+[[tool.importlinter.contracts]]
+name = "Only audit.services and the read-only audit admin import the audit model"
+type = "protected"
+protected_modules = ["kanon.audit.models"]
+allowed_importers = ["kanon.audit.services", "kanon.audit.admin"]
+
+# docs/ARCHITECTURE.md section 4: matching reads passages but never parses a file. `**` does not
+# match a package's own `__init__`, so an import written in `kanon/matching/__init__.py`, or of a
+# name re-exported by `kanon/documents/parsing/__init__.py`, escapes this contract: keep both free
+# of code.
+[[tool.importlinter.contracts]]
+name = "matching imports no document parser and no file-parsing library"
+type = "forbidden"
+source_modules = ["kanon.matching.**"]
+forbidden_modules = ["kanon.documents.parsing.**", "pypdf", "docx", "markdown_it"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "web never imports account services, views, forms or tokens, nor audit"
+type = "forbidden"
+source_modules = ["kanon.web"]
+forbidden_modules = [
+    "kanon.accounts.services", "kanon.accounts.views", "kanon.accounts.forms",
+    "kanon.accounts.tokens", "kanon.audit",
+]
+
+[[tool.importlinter.contracts]]
+name = "api never imports account views, forms, admin or middleware"
+type = "forbidden"
+source_modules = ["kanon.api"]
+forbidden_modules = [
+    "kanon.accounts.views", "kanon.accounts.forms",
+    "kanon.accounts.admin", "kanon.accounts.middleware",
+]
+
+[[tool.importlinter.contracts]]
+name = "documents uses accounts' services and audit; only its views use the shared web mixins"
+type = "forbidden"
+source_modules = ["kanon.documents"]
+forbidden_modules = [
+    "kanon.web", "kanon.api", "kanon.accounts.views", "kanon.accounts.forms",
+    "kanon.accounts.admin", "kanon.accounts.tokens",
+]
+# The one report of an invalid posted form imports no Kanon app.
+ignore_imports = [
+    "kanon.documents.views -> kanon.web.mixins",
+    "kanon.documents.views -> kanon.web.posted_forms",
+]
+
+# The protected contract above keeps the audit model to audit.services; documents, like the
+# apps before it, also never reaches into the audit admin.
+[[tool.importlinter.contracts]]
+name = "documents writes the audit log only through audit.record(), never its admin"
+type = "forbidden"
+source_modules = ["kanon.documents"]
+forbidden_modules = ["kanon.audit.models", "kanon.audit.admin"]
+allow_indirect_imports = true
+
+# The chunker is a pure function of the parsed blocks, so that passages can be
+# rebuilt from the file and the chunker version alone. The one other module it may import is the
+# catalogue's text normalisation, which passage hashes share with catalogue hashes; a change to it
+# changes passage hashes and needs a CHUNKER_VERSION bump.
+[[tool.importlinter.contracts]]
+name = "The chunker imports no Django and no Kanon module but the parsed blocks and normalise"
+type = "forbidden"
+source_modules = ["kanon.documents.chunking"]
+forbidden_modules = [
+    "django", "kanon.accounts", "kanon.audit", "kanon.web", "kanon.api", "kanon.config",
+    "kanon.documents.models", "kanon.documents.services", "kanon.documents.storage",
+    "kanon.documents.selectors", "kanon.documents.views", "kanon_catalogue",
+]
+ignore_imports = ["kanon.documents.chunking -> kanon_catalogue.normalise"]
+
+# docs/ARCHITECTURE.md section 4, layers inside an app: entry points call services and selectors,
+# which compose models. A lower layer never imports a higher one. These are the apps without a
+# layers contract of their own; a layer in brackets is one that not all of them have. Exhaustive, as
+# for documents. An app added later is listed here or gets its own contract:
+# tests/test_import_contracts.py fails until it does.
+[[tool.importlinter.contracts]]
+name = "Layers inside accounts, audit, catalogue, config and web"
+type = "layers"
+containers = ["kanon.accounts", "kanon.audit", "kanon.catalogue", "kanon.config", "kanon.web"]
+layers = [
+    "(urls) | (wsgi)",
+    "(views) | (admin) | (api) | (tasks) | (management) | (context_processors) | (templatetags)",
+    "(middleware) | (mixins) | (posted_forms) | (settings)",
+    "(services) : (forms) : (tokens) : (login_throttle)",
+    "(selectors) | (scoping)",
+    "(models)",
+    "(managers) : (permissions) : (append_only)",
+    "(env) | (log) | (django_bases) | (safe)",
+    "(actions) | (errors) | (origins) | (banned_keys)",
+]
+exhaustive = true
+exhaustive_ignores = ["apps", "migrations"]
+
+# The app-table contract puts web and api below catalogue; catalogue is shared, read-only data
+# with no organisation screen of its own here, so it reaches neither.
+[[tool.importlinter.contracts]]
+name = "catalogue is shared data: it reaches neither the shared web views nor the API package"
+type = "forbidden"
+source_modules = ["kanon.catalogue"]
+forbidden_modules = ["kanon.web", "kanon.api"]
+# The catalogue's own routes authenticate and answer errors as every route does.
+# Its admin takes its base class from web.django_bases, and its views report an invalid form
+# through web.posted_forms; neither imports a Kanon app.
+ignore_imports = [
+    "kanon.catalogue.api -> kanon.api.auth", "kanon.catalogue.api -> kanon.api.errors",
+    "kanon.catalogue.admin -> kanon.web.django_bases",
+    "kanon.catalogue.views -> kanon.web.posted_forms",
+]
+
+# The protected contract keeps the audit model to audit.services; catalogue, like documents,
+# also never reaches into the audit admin.
+[[tool.importlinter.contracts]]
+name = "catalogue writes the audit log only through audit.record(), never its admin"
+type = "forbidden"
+source_modules = ["kanon.catalogue"]
+forbidden_modules = ["kanon.audit.models", "kanon.audit.admin"]
+allow_indirect_imports = true
+
+# The CLI runs on an author's machine with no server settings: it speaks to the server over
+# HTTP and shares only the file format and the API's wire models with it. `kanon.*` is every app
+# of the server, one added later included.
+[[tool.importlinter.contracts]]
+name = "cli is a client: it imports kanon_catalogue, never Django or a server app"
+type = "forbidden"
+source_modules = ["kanon.cli"]
+forbidden_modules = ["django", "ninja", "kanon.*"]
+
+[[tool.importlinter.contracts]]
+name = "Layers inside cli"
+type = "layers"
+containers = ["kanon.cli"]
+layers = ["main", "catalogue | evaluation", "client", "config", "errors"]
+exhaustive = true
+
+# Exhaustive: a module the layers do not place breaks the contract, so a new module of the app
+# is constrained from its first commit. Only the app's configuration and its migrations
+# stand outside the layers.
+[[tool.importlinter.contracts]]
+name = "Layers inside documents"
+type = "layers"
+containers = ["kanon.documents"]
+layers = [
+    "urls",
+    "views | tasks | management | templatetags",
+    "forms | services",
+    "selectors | storage | validation | spans",
+    "models | chunking",
+    "parsing",
+    "errors",
+]
+exhaustive = true
+exhaustive_ignores = ["apps", "migrations"]
+
+# Every module of ai placed, so that the modules constraint 4 rests on (the gateway, the
+# registry, the adapters and what they share) can import nothing above them. Exhaustive,
+# as for documents.
+[[tool.importlinter.contracts]]
+name = "Layers inside ai"
+type = "layers"
+containers = ["kanon.ai"]
+layers = [
+    "urls",
+    "views | admin | management | testing",
+    "forms",
+    "services_test_connection",
+    "services",
+    "gateway",
+    "registry",
+    "adapters",
+    "http | secrets | identity | selectors",
+    "models | urlcheck",
+    "residency",
+    "protocols | errors",
+]
+exhaustive = true
+exhaustive_ignores = ["apps", "migrations"]
+
+# Every module of matching placed, exhaustive as for documents and ai. `prompts` holds the chat
+# model's instructions, which services.rationale reads. `coverage` stands outside the layers; the
+# contract after this one keeps it free of Django and of every other Kanon module. `errors`, which
+# the plan's list leaves out, sits under every layer, as in documents; `urls` and `forms` sit as in
+# documents.
+[[tool.importlinter.contracts]]
+name = "Layers inside matching"
+type = "layers"
+containers = ["kanon.matching"]
+layers = [
+    "urls",
+    "views | tasks",
+    "forms | services",
+    "selectors",
+    "retrieval | spaces",
+    "parameters | prompts",
+    "models",
+    "errors",
+]
+exhaustive = true
+exhaustive_ignores = ["apps", "migrations", "coverage"]
+
+# Every module of reports placed, exhaustive as for documents, ai and matching.
+[[tool.importlinter.contracts]]
+name = "Layers inside reports"
+type = "layers"
+containers = ["kanon.reports"]
+layers = [
+    "urls",
+    "views | api | tasks",
+    "responses",
+    "services",
+    "builder | selectors | exporters | templatetags",
+    "schema | disclaimer | models",
+    "errors",
+]
+exhaustive = true
+exhaustive_ignores = ["apps", "migrations"]
+
+# Every module of evaluation placed, exhaustive as for the apps above. The
+# runner holds use cases like the services, and uses their checks.
+[[tool.importlinter.contracts]]
+name = "Layers inside evaluation"
+type = "layers"
+containers = ["kanon.evaluation"]
+layers = [
+    "urls",
+    "views | api | tasks",
+    "runner",
+    "forms | services",
+    "selectors | gold_set_file",
+    "models | agreement | metrics",
+    "errors",
+]
+exhaustive = true
+exhaustive_ignores = ["apps", "migrations"]
+
+# docs/ARCHITECTURE.md section 4: coverage is a pure function of requirements,
+# evidence examples, proposals and decisions, as the chunker's contract keeps documents.chunking.
+# `kanon.**` is every Kanon module below the
+# root package, which is empty.
+[[tool.importlinter.contracts]]
+name = "matching.coverage imports no Django and no other Kanon module"
+type = "forbidden"
+source_modules = ["kanon.matching.coverage"]
+forbidden_modules = ["django", "kanon_catalogue", "kanon.**"]
+
+# kanon.ai.testing swaps fakes into the adapter registry: tests import it, and no module of
+# Kanon may.
+[[tool.importlinter.contracts]]
+name = "No module of Kanon imports the test fakes of ai"
+type = "protected"
+protected_modules = ["kanon.ai.testing"]
+allowed_importers = []
+
+[[tool.importlinter.contracts]]
+name = "Layers inside api: routes, then authentication, then the error shape"
+type = "layers"
+containers = ["kanon.api"]
+layers = ["router", "auth", "errors"]
+exhaustive = true
+
+# docs/ARCHITECTURE.md section 6: the gateway is the only caller of adapters. The registry, which
+# maps an adapter kind to its adapter, is the one module that imports them, and only the gateway
+# (and kanon.ai.testing, which swaps in fakes for tests) imports the registry.
+[[tool.importlinter.contracts]]
+name = "Adapters are reached only through the registry, and the registry only by the gateway"
+type = "protected"
+protected_modules = ["kanon.ai.adapters"]
+allowed_importers = ["kanon.ai.registry"]
+
+[[tool.importlinter.contracts]]
+name = "Only the gateway, and the test fakes, read the adapter registry"
+type = "protected"
+protected_modules = ["kanon.ai.registry"]
+allowed_importers = ["kanon.ai.gateway", "kanon.ai.testing"]
+
+# The gateway's ordinary entries call only the active
+# profile of their role. The one entry that calls a profile the caller chose, active or not, is
+# the connection test's probe, and only the connection test may import it. The calls behind
+# both stay inside the gateway package.
+[[tool.importlinter.contracts]]
+name = "Only the connection test probes a model profile of its choosing"
+type = "protected"
+protected_modules = ["kanon.ai.gateway.probe"]
+allowed_importers = ["kanon.ai.services_test_connection"]
+
+# The entries module holds the calls behind it as attributes, so it is kept to the package as
+# the calls are; the package re-exports the entries by name and nothing else.
+[[tool.importlinter.contracts]]
+name = "The gateway's calls are made only through the gateway's entries"
+type = "protected"
+protected_modules = ["kanon.ai.gateway.calls", "kanon.ai.gateway.entries"]
+allowed_importers = ["kanon.ai.gateway"]
+
+# docs/ARCHITECTURE.md constraint 4: no module but the gateway opens a connection to a model
+# endpoint. `post_json` posts to any endpoint it is handed, with no residency or URL check and no
+# audit event, so only the adapters (which post) and the modules that pass an `Endpoint` between the
+# gateway and them may import it.
+[[tool.importlinter.contracts]]
+name = "Only the adapters, the registry, the gateway and the test fakes use the model HTTP client"
+type = "protected"
+protected_modules = ["kanon.ai.http"]
+allowed_importers = [
+    "kanon.ai.adapters", "kanon.ai.registry", "kanon.ai.gateway", "kanon.ai.testing",
+]
+
+# With a plaintext key and `kanon.ai.http`, any module could call a provider past the gateway;
+# the services only store a key, and the gateway alone reads one to send it.
+[[tool.importlinter.contracts]]
+name = "Only the gateway reads a provider's API key, and only the services store one"
+type = "protected"
+protected_modules = ["kanon.ai.secrets"]
+allowed_importers = ["kanon.ai.gateway", "kanon.ai.services"]
+
+# docs/ARCHITECTURE.md section 3: httpx only inside the model adapters (through kanon.ai.http, the
+# client they share) and the CLI, so that no other module opens a connection to a model endpoint.
+[[tool.importlinter.contracts]]
+name = "Only the model adapters, their HTTP client and the CLI import httpx"
+type = "protected"
+protected_modules = ["httpx"]
+allowed_importers = ["kanon.ai.http", "kanon.ai.adapters", "kanon.cli.**"]
+
+[tool.deptry]
+known_first_party = ["kanon", "kanon_catalogue"]
+
+[tool.deptry.per_rule_ignores]
+# Loaded by name, never imported by Kanon's code: psycopg is the driver behind Django's
+# PostgreSQL backend; argon2-cffi is imported by Django's Argon2PasswordHasher, named in
+# settings.PASSWORD_HASHERS; gunicorn is the server deploy/docker-compose.yml starts; whitenoise is
+# named in settings.MIDDLEWARE.
+DEP002 = ["psycopg", "argon2-cffi", "gunicorn", "whitenoise"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "kanon.config.settings"
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--import-mode=importlib"]
+markers = [
+    "undeclared_origin: run the test with no audit origin declared (tests/conftest.py)",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+omit = ["*/migrations/*"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+
+[tool.djlint]
+profile = "django"

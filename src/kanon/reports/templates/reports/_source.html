@@ -1,0 +1,6 @@
+{% load i18n %}
+{# Where a text is quoted from: a QuotationSource of the snapshot. #}
+<dt>{% translate "Source" %}</dt>
+<dd>
+    {{ source.identifier }}, {{ source.locator }}, <a href="{{ source.url }}">{{ source.url }}</a>
+</dd>

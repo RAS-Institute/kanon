@@ -1,0 +1,70 @@
+# Development stack: the database and the bundled inference container. The web server and the
+# worker run on the host (`make dev`). The credentials are for a local development machine;
+# .env.example uses the same.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: kanon
+      POSTGRES_USER: kanon
+      POSTGRES_PASSWORD: kanon-dev-only
+    ports:
+      # Loopback only. If the host's port 5432 is taken, set KANON_DEV_DB_PORT in .env and use
+      # the same port in KANON_DATABASE_URL.
+      - "127.0.0.1:${KANON_DEV_DB_PORT:-5432}:5432"
+    volumes:
+      - kanon-dev-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kanon -d kanon"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  # The default embedder: text-embeddings-inference on the CPU, serving
+  # intfloat/multilingual-e5-small (384 dimensions) through its OpenAI-compatible
+  # /v1/embeddings route. `manage.py bootstrap_local_inference` configures Kanon to use it.
+  #
+  # The image is pinned by digest (the multi-platform index of tag cpu-1.10.1) and the model by its
+  # commit on the Hugging Face Hub, so that the same vectors come out on every machine
+  # (docs/ARCHITECTURE.md constraint 9). Kanon does not see a change of either: whoever changes one
+  # makes a new model profile, which gives a new embedding space, and changes
+  # deploy/docker-compose.yml and deploy/fetch-model.sh with it (tests/deploy/test_pins.py).
+  #
+  # On first start the container downloads the model from the Hugging Face Hub into the named
+  # volume. Every later start runs offline: it hands
+  # TEI the model's snapshot directory in the volume, and TEI 1.10.1 contacts the Hub only when
+  # --model-id is not a local directory (router/src/lib.rs, `run`; backends/src/lib.rs). Its
+  # Hub client, the Rust crate hf-hub 0.4.3, reads neither HF_HUB_OFFLINE nor
+  # HF_HUB_DISABLE_TELEMETRY (src/lib.rs, src/api/tokio.rs: only HF_HOME and HF_ENDPOINT), so
+  # those variables would change nothing and are not set. TEI 1.10.1 has no usage-statistics
+  # option; it sends OpenTelemetry traces only to an --otlp-endpoint, which is not set.
+  inference:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        model=intfloat/multilingual-e5-small
+        revision=614241f622f53c4eeff9890bdc4f31cfecc418b3
+        # hf-hub's cache layout under HUGGINGFACE_HUB_CACHE, which the image sets to /data.
+        snapshot=/data/models--intfloat--multilingual-e5-small/snapshots/$$revision
+        if [ -f "$$snapshot/config.json" ] && [ -f "$$snapshot/tokenizer.json" ]; then
+          exec text-embeddings-router --model-id "$$snapshot"
+        fi
+        exec text-embeddings-router --model-id "$$model" --revision "$$revision"
+    ports:
+      # Loopback only: the web server and the worker run on the host, so they reach the
+      # container through this port and nothing beyond this machine can. If 8080 is taken,
+      # set KANON_DEV_INFERENCE_PORT in .env and give bootstrap_local_inference the same port.
+      - "127.0.0.1:${KANON_DEV_INFERENCE_PORT:-8080}:80"
+    volumes:
+      - kanon-dev-models:/data
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost/health"]
+      interval: 5s
+      timeout: 5s
+      # The first start downloads the model before /health answers.
+      retries: 60
+
+volumes:
+  kanon-dev-db:
+  kanon-dev-models:

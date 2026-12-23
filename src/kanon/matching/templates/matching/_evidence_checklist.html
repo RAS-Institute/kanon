@@ -1,0 +1,23 @@
+{% load i18n %}
+{# The requirement column's checklist. A review action sent through HTMX replaces it too, out of band, because an acceptance changes it. #}
+<div id="evidence-checklist" {% if oob %}hx-swap-oob="true"{% endif %}>
+    <h3>{% translate "Evidence examples" %}</h3>
+    {% if examples %}
+        <ul class="checklist">
+            {% for row in examples %}
+                <li>
+                    {% if row.accepted %}
+                        <strong>{% translate "Accepted evidence" %}</strong>
+                    {% else %}
+                        {% translate "No accepted evidence yet" %}
+                    {% endif %}
+                    ·
+                    <span lang="{{ row.validation.record.language }}">{{ row.validation.record.text }}</span>
+                    <span class="help">({% translate "Validation state:" %} {{ row.validation.state.label }})</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>{% translate "This requirement has no evidence examples." %}</p>
+    {% endif %}
+</div>

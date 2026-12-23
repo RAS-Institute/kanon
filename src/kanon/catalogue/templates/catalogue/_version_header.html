@@ -1,0 +1,13 @@
+{% load i18n %}
+<h1>{{ catalogue }}</h1>
+{% if catalogue.title %}
+    <p>
+        {{ catalogue.title }}
+        {% if catalogue.base_act %}· {% translate "Base act:" %} {{ catalogue.base_act }}{% endif %}
+    </p>
+{% endif %}
+{% if catalogue.applicability_note %}
+    <p class="applicability-note">
+        {% translate "Applicability (not legal text):" %} {{ catalogue.applicability_note }}
+    </p>
+{% endif %}

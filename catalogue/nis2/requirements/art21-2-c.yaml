@@ -1,0 +1,70 @@
+key: nis2:art21-2-c
+locator:
+  article: '21'
+  paragraph: '2'
+  point: c
+title: Business continuity, backup management, disaster recovery and crisis management
+text:
+  language: en
+  verbatim: business continuity, such as backup management and disaster recovery, and crisis management
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(c)
+evidence_examples:
+- key: nis2:art21-2-c:ev-001
+  text:
+    language: en
+    verbatim: Business continuity and disaster recovery plans are in line with documented standards
+      and/or good practices.
+    source: enisa-tig-2025
+    source_locator: Section 4.1.1, page 52
+  guidance_section: 4.1 BUSINESS CONTINUITY AND DISASTER RECOVERY PLAN
+  applicability: as_published
+- key: nis2:art21-2-c:ev-002
+  text:
+    language: en
+    verbatim: List of natural and/or major disasters that could affect the services and a list of
+      disaster recovery capabilities (either those available internally or provided by third parties).
+    source: enisa-tig-2025
+    source_locator: Section 4.1.1, page 52
+  guidance_section: 4.1 BUSINESS CONTINUITY AND DISASTER RECOVERY PLAN
+  applicability: as_published
+- key: nis2:art21-2-c:ev-003
+  text:
+    language: en
+    verbatim: Backups are physically separated from the systems that generated them.
+    source: enisa-tig-2025
+    source_locator: Section 4.2.1, page 57
+  guidance_section: 4.2 BACKUP AND REDUNDANCY MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-c:ev-004
+  text:
+    language: en
+    verbatim: If the service is offered by a third party, SLAs.
+    source: enisa-tig-2025
+    source_locator: Section 4.2.1, page 57
+  guidance_section: 4.2 BACKUP AND REDUNDANCY MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-c:ev-005
+  text:
+    language: en
+    verbatim: Crisis management process is in line with documented standards and/or good practices.
+    source: enisa-tig-2025
+    source_locator: Section 4.3.1, page 62
+  guidance_section: 4.3 CRISIS MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-c:ev-006
+  text:
+    language: en
+    verbatim: List of supporting utilities and associated risk assessment results.
+    source: enisa-tig-2025
+    source_locator: Section 13.1.1, page 158
+  guidance_section: 13.1 SUPPORTING UTILITIES
+  applicability: as_published
+- key: nis2:art21-2-c:ev-007
+  text:
+    language: en
+    verbatim: Measures to protect against the failure and disruption of supporting utilities.
+    source: enisa-tig-2025
+    source_locator: Section 13.1.1, page 158
+  guidance_section: 13.1 SUPPORTING UTILITIES
+  applicability: as_published

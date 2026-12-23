@@ -1,0 +1,32 @@
+{% load i18n %}
+<ul class="help">
+    <li>
+        {% blocktranslate trimmed %}
+            A gold pair is a requirement and a passage that at least one labeller marked as evidence for it.
+        {% endblocktranslate %}
+    </li>
+    <li>
+        {% blocktranslate trimmed %}
+            Recall at k (micro) is the share of all gold pairs whose passage is among the first k ranked for its
+            requirement. Recall at k (macro) is the mean, over requirements, of each requirement's own share.
+        {% endblocktranslate %}
+    </li>
+    <li>
+        {% blocktranslate trimmed %}
+            Mean reciprocal rank at k is the mean, over requirements, of 1 divided by the rank of the first gold
+            passage, or 0 when none is among the first k.
+        {% endblocktranslate %}
+    </li>
+    <li>
+        {% blocktranslate trimmed %}
+            A requirement with no gold pair has nothing to find: both means leave it out.
+        {% endblocktranslate %}
+    </li>
+    <li>
+        {% blocktranslate trimmed %}
+            A language's figures count the gold pairs in the documents of that language, at the rank they have
+            among all documents. Documents whose language is not set count in the overall figures and form a
+            group of their own.
+        {% endblocktranslate %}
+    </li>
+</ul>

@@ -1,0 +1,14 @@
+{% load i18n %}
+{% if progress.labellers %}
+    <ol>
+        {% for each in progress.labellers %}
+            <li>
+                {% blocktranslate trimmed with labeller=each.labeller read=each.read pairs=progress.pairs %}
+                    {{ labeller }}: {{ read }} of {{ pairs }} read
+                {% endblocktranslate %}
+            </li>
+        {% endfor %}
+    </ol>
+{% else %}
+    <p>{% translate "Nobody has started labelling." %}</p>
+{% endif %}

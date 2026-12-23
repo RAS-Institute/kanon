@@ -1,0 +1,20 @@
+requirement: nis2:art23-4-d
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-5-d
+  locator: art. 25, comma 5, lettera d)
+  relation: implements
+  text:
+    language: it
+    verbatim: 'una relazione finale entro un mese dalla trasmissione della notifica dell''incidente
+      di cui alla lettera b), che comprenda: 1) una descrizione dettagliata dell''incidente, ivi inclusi
+      la sua gravità e il suo impatto; 2) il tipo di minaccia o la causa originale (root cause) che
+      ha probabilmente innescato l''incidente; 3) le misure di attenuazione adottate e in corso; 4)
+      ove noto, l''impatto transfrontaliero dell''incidente'
+    source: it-nis-decree
+    source_locator: art. 25, comma 5, lettera d)
+  summary:
+    language: en
+    text: A final report within one month of the incident notification, with a description, the root
+      cause, the mitigation measures and any cross-border impact.
+    origin: machine

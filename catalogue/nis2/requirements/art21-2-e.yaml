@@ -1,0 +1,166 @@
+key: nis2:art21-2-e
+locator:
+  article: '21'
+  paragraph: '2'
+  point: e
+title: Security in acquisition, development and maintenance, including vulnerability handling
+text:
+  language: en
+  verbatim: security in network and information systems acquisition, development and maintenance,
+    including vulnerability handling and disclosure
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(e)
+evidence_examples:
+- key: nis2:art21-2-e:ev-001
+  text:
+    language: en
+    verbatim: Tender templates for the acquisition of ICT services, systems or products which address
+      cybersecurity.
+    source: enisa-tig-2025
+    source_locator: Section 6.1.1, page 77
+  guidance_section: 6.1 SECURITY IN ACQUISITION OF ICT SERVICES OR ICT PRODUCTS
+  applicability: as_published
+- key: nis2:art21-2-e:ev-002
+  text:
+    language: en
+    verbatim: Documented process which is based on relevant standards and good practices.
+    source: enisa-tig-2025
+    source_locator: Section 6.1.1, page 77
+  guidance_section: 6.1 SECURITY IN ACQUISITION OF ICT SERVICES OR ICT PRODUCTS
+  applicability: as_published
+- key: nis2:art21-2-e:ev-003
+  text:
+    language: en
+    verbatim: Documented rules for the secure development of network and information systems which
+      align with the entity’s policies and norms and are based on relevant standards and good practices.
+    source: enisa-tig-2025
+    source_locator: Section 6.2.1, page 80
+  guidance_section: 6.2 SECURE DEVELOPMENT LIFE CYCLE
+  applicability: as_published
+- key: nis2:art21-2-e:ev-004
+  text:
+    language: en
+    verbatim: System configuration process, based on good practices and standards, in place and maintained.
+    source: enisa-tig-2025
+    source_locator: Section 6.3.1, page 84
+  guidance_section: 6.3 CONFIGURATION MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-e:ev-005
+  text:
+    language: en
+    verbatim: System configuration tables containing configurations of hardware, software, services
+      and networks.
+    source: enisa-tig-2025
+    source_locator: Section 6.3.1, page 84
+  guidance_section: 6.3 CONFIGURATION MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-e:ev-006
+  text:
+    language: en
+    verbatim: Documented change management procedures for network and information systems that are
+      based on standards or good practices.
+    source: enisa-tig-2025
+    source_locator: Section 6.4.1, page 87
+  guidance_section: 6.4 CHANGE MANAGEMENT, REPAIRS AND MAINTENANCE
+  applicability: as_published
+- key: nis2:art21-2-e:ev-007
+  text:
+    language: en
+    verbatim: For each relevant change, a record describing the steps and the result of the change.
+    source: enisa-tig-2025
+    source_locator: Section 6.4.1, page 87
+  guidance_section: 6.4 CHANGE MANAGEMENT, REPAIRS AND MAINTENANCE
+  applicability: as_published
+- key: nis2:art21-2-e:ev-008
+  text:
+    language: en
+    verbatim: Documented security testing and procedures based on relevant standards and good practices.
+    source: enisa-tig-2025
+    source_locator: Section 6.5.1, page 90
+  guidance_section: 6.5 SECURITY TESTING
+  applicability: as_published
+- key: nis2:art21-2-e:ev-009
+  text:
+    language: en
+    verbatim: Guidelines and standards that the entity adheres to for conducting security tests.
+    source: enisa-tig-2025
+    source_locator: Section 6.5.1, page 90
+  guidance_section: 6.5 SECURITY TESTING
+  applicability: as_published
+- key: nis2:art21-2-e:ev-010
+  text:
+    language: en
+    verbatim: Detailed procedures and guidelines for how patches are identified, evaluated, tested,
+      deployed and verified.
+    source: enisa-tig-2025
+    source_locator: Section 6.6.1, page 93
+  guidance_section: 6.6 SECURITY PATCH MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-e:ev-011
+  text:
+    language: en
+    verbatim: Evidence that the asset inventory (Annex to the regulation, point 12.4) is updated after
+      a new security patch is announced, if possible accompanied by the time plan for applying it.
+    source: enisa-tig-2025
+    source_locator: Section 6.6.1, page 93
+  guidance_section: 6.6 SECURITY PATCH MANAGEMENT
+  applicability: as_published
+- key: nis2:art21-2-e:ev-012
+  text:
+    language: en
+    verbatim: Documented network security measures that are based on relevant standards and good practices.
+    source: enisa-tig-2025
+    source_locator: Section 6.7.1, page 95
+  guidance_section: 6.7 NETWORK SECURITY
+  applicability: as_published
+- key: nis2:art21-2-e:ev-013
+  text:
+    language: en
+    verbatim: Documented network segmentation rules based on relevant standards and good practices.
+    source: enisa-tig-2025
+    source_locator: Section 6.8.1, page 99
+  guidance_section: 6.8 NETWORK SEGMENTATION
+  applicability: as_published
+- key: nis2:art21-2-e:ev-014
+  text:
+    language: en
+    verbatim: Endpoint protection systems (EPS), such as endpoint protection platform (EPP) and endpoint
+      detection and response (EDR), across the network.
+    source: enisa-tig-2025
+    source_locator: Section 6.9.2, page 102
+  guidance_section: 6.9 PROTECTION AGAINST MALICIOUS AND UNAUTHORISED SOFTWARE
+  applicability: as_published
+- key: nis2:art21-2-e:ev-015
+  text:
+    language: en
+    verbatim: Malware detection system present and up to date.
+    source: enisa-tig-2025
+    source_locator: Section 6.9.2, page 102
+  guidance_section: 6.9 PROTECTION AGAINST MALICIOUS AND UNAUTHORISED SOFTWARE
+  applicability: as_published
+- key: nis2:art21-2-e:ev-016
+  text:
+    language: en
+    verbatim: Documentation of a risk-assessment framework used to evaluate the severity, impact and
+      probability of exploitation of identified vulnerabilities (e.g. CVSS scores).
+    source: enisa-tig-2025
+    source_locator: Section 6.10.1, page 104
+  guidance_section: 6.10 VULNERABILITY HANDLING AND DISCLOSURE
+  applicability: as_published
+- key: nis2:art21-2-e:ev-017
+  text:
+    language: en
+    verbatim: Detailed documentation showing the design and implementation of measures against physical
+      and environmental threats.
+    source: enisa-tig-2025
+    source_locator: Section 13.2.2, page 161
+  guidance_section: 13.2 PROTECTION AGAINST PHYSICAL AND ENVIRONMENTAL THREATS
+  applicability: as_published
+- key: nis2:art21-2-e:ev-018
+  text:
+    language: en
+    verbatim: Reports outlining the defined minimum and maximum control thresholds for various threats.
+    source: enisa-tig-2025
+    source_locator: Section 13.2.2, page 161
+  guidance_section: 13.2 PROTECTION AGAINST PHYSICAL AND ENVIRONMENTAL THREATS
+  applicability: as_published

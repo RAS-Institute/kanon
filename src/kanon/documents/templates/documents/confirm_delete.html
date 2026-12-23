@@ -1,0 +1,34 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Delete document" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% blocktranslate with title=document.title %}Delete “{{ title }}”?{% endblocktranslate %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            The file and everything derived from it are deleted. This cannot be undone; to use the
+            document again, upload it again.
+        {% endblocktranslate %}
+    </p>
+    <p>
+        {% blocktranslate trimmed %}
+            Gap reports already issued are kept, and they still quote the passages they took from
+            this document.
+        {% endblocktranslate %}
+    </p>
+    {% if request.membership.organisation.is_evaluation %}
+        <p>
+            {% blocktranslate trimmed %}
+                This is an evaluation organisation: any labels on this document in gold sets, frozen
+                ones included, are deleted too.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    <form method="post"
+          action="{% url 'documents:delete' document.public_id %}">
+        {% csrf_token %}
+        <button type="submit">{% translate "Delete" %}</button>
+        <a href="{% url 'documents:detail' document.public_id %}">{% translate "Cancel" %}</a>
+    </form>
+{% endblock content %}

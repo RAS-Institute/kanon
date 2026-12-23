@@ -1,0 +1,18 @@
+requirement: nis2:art23-1-csirt
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-1
+  locator: art. 25, comma 1
+  relation: implements
+  text:
+    language: it
+    verbatim: I soggetti essenziali e i soggetti importanti notificano, senza ingiustificato ritardo,
+      al CSIRT Italia ogni incidente che, ai sensi del comma 4, ha un impatto significativo sulla
+      fornitura dei loro servizi, secondo le modalità e i termini di cui agli articoli 30, 31 e 32.
+    source: it-nis-decree
+    source_locator: art. 25, comma 1
+  summary:
+    language: en
+    text: Essential and important entities notify CSIRT Italia, without undue delay, of every incident
+      with a significant impact on their services.
+    origin: machine

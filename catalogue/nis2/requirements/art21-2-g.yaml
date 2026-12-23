@@ -1,0 +1,30 @@
+key: nis2:art21-2-g
+locator:
+  article: '21'
+  paragraph: '2'
+  point: g
+title: Cyber hygiene practices and cybersecurity training
+text:
+  language: en
+  verbatim: basic cyber hygiene practices and cybersecurity training
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(g)
+evidence_examples:
+- key: nis2:art21-2-g:ev-001
+  text:
+    language: en
+    verbatim: Awareness raising programme, for example a comprehensive outline of the programme, detailing
+      its objectives, content, frequency, syllabus and schedule.
+    source: enisa-tig-2025
+    source_locator: Section 8.1.1, page 112
+  guidance_section: 8.1 AWARENESS RAISING AND BASIC CYBER HYGIENE PRACTICES
+  applicability: as_published
+- key: nis2:art21-2-g:ev-002
+  text:
+    language: en
+    verbatim: A comprehensive outline of the training programme, detailing the objectives for different
+      roles and how to reach them, content and frequency of the training.
+    source: enisa-tig-2025
+    source_locator: Section 8.2.1, page 114
+  guidance_section: 8.2 SECURITY TRAINING
+  applicability: as_published

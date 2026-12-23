@@ -1,0 +1,55 @@
+key: nis2:art21-2-h
+locator:
+  article: '21'
+  paragraph: '2'
+  point: h
+title: Cryptography and encryption
+text:
+  language: en
+  verbatim: policies and procedures regarding the use of cryptography and, where appropriate, encryption
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(h)
+evidence_examples:
+- key: nis2:art21-2-h:ev-001
+  text:
+    language: en
+    verbatim: Documented policy on cryptography and procedures related to cryptography.
+    source: enisa-tig-2025
+    source_locator: Section 9.1, page 118
+  guidance_section: 9. CRYPTOGRAPHY
+  applicability: as_published
+- key: nis2:art21-2-h:ev-002
+  text:
+    language: en
+    verbatim: Documented policy on cryptography in line with relevant regulations and state-of-the-art
+      standards.
+    source: enisa-tig-2025
+    source_locator: Section 9.2, page 120
+  guidance_section: 9. CRYPTOGRAPHY
+  applicability: as_published
+- key: nis2:art21-2-h:ev-003
+  text:
+    language: en
+    verbatim: Documented guidelines for encryption.
+    source: enisa-tig-2025
+    source_locator: Section 9.2, page 120
+  guidance_section: 9. CRYPTOGRAPHY
+  applicability: as_published
+- key: nis2:art21-2-h:ev-004
+  text:
+    language: en
+    verbatim: Test plans and results that demonstrate the implementation and effectiveness of updated
+      cryptographic measures.
+    source: enisa-tig-2025
+    source_locator: Section 9.3, page 121
+  guidance_section: 9. CRYPTOGRAPHY
+  applicability: as_published
+- key: nis2:art21-2-h:ev-005
+  text:
+    language: en
+    verbatim: Records of notifications or reminders sent to relevant personnel about upcoming reviews
+      of the cryptography policy and procedures.
+    source: enisa-tig-2025
+    source_locator: Section 9.3, page 121
+  guidance_section: 9. CRYPTOGRAPHY
+  applicability: as_published

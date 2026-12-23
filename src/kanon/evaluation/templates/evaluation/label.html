@@ -1,0 +1,92 @@
+{% extends "web/base.html" %}
+{% load i18n passages %}
+{% block title %}
+    {{ requirement.key }} · {{ document.title }} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:gold-set' gold_set.public_id %}">{{ gold_set.name }}</a>
+    </p>
+    <h1><code>{{ requirement.key }}</code> {{ requirement.title }}</h1>
+    <blockquote lang="{{ requirement.language }}">
+        {{ requirement.text }}
+    </blockquote>
+    <p class="citation">
+        <a href="{{ requirement.source.url }}"
+           rel="noreferrer">{{ requirement.source.title }}</a>, {{ requirement.source_locator }}
+    </p>
+    {% if examples %}
+        <details>
+            <summary>{% translate "Examples of evidence in the catalogue" %}</summary>
+            <ul>
+                {% for example in examples %}
+                    <li>
+                        <blockquote lang="{{ example.language }}">
+                            {{ example.text }}
+                        </blockquote>
+                        <p class="citation">
+                            <a href="{{ example.source.url }}"
+                               rel="noreferrer">{{ example.source.title }}</a>, {{ example.source_locator }}
+                        </p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </details>
+    {% endif %}
+    <h2>{{ document.title }}</h2>
+    <p>
+        {% if is_read %}
+            {% translate "You have marked this document as read for this requirement." %}
+        {% else %}
+            {% translate "You have not marked this document as read for this requirement." %}
+        {% endif %}
+    </p>
+    {% if gold_set.is_frozen %}
+        <p>{% translate "This gold set is frozen, so its labels no longer change. These are yours." %}</p>
+    {% else %}
+        <p>
+            {% blocktranslate trimmed %}
+                Read the whole document and tick each passage that is evidence for the requirement. If there is
+                none, tick nothing and mark the document as read.
+            {% endblocktranslate %}
+        </p>
+        <p class="help">
+            {% blocktranslate trimmed %}
+                Keyboard: <kbd>Tab</kbd> next passage, <kbd>Space</kbd> tick or untick, <kbd>Enter</kbd> on a box
+                saves, marks the document as read and opens the next one.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <ol class="passages">
+            {% for passage in passages %}
+                <li>
+                    <p class="locator">{{ passage|passage_locator }}</p>
+                    <blockquote id="text-{{ passage.pk }}"
+                                {% if document.language %}lang="{{ document.language }}"{% endif %}>
+                        {{ passage.text|linebreaksbr }}
+                    </blockquote>
+                    <p>
+                        <input type="checkbox"
+                               name="passages"
+                               value="{{ passage.pk }}"
+                               id="passage-{{ passage.pk }}"
+                               aria-describedby="text-{{ passage.pk }}"
+                               {% if passage.pk in marked %}checked{% endif %}
+                               {% if gold_set.is_frozen %}disabled{% endif %}>
+                        <label for="passage-{{ passage.pk }}">
+                            {% blocktranslate with number=passage.ordinal %}Passage {{ number }} is evidence for this requirement{% endblocktranslate %}
+                        </label>
+                    </p>
+                </li>
+            {% endfor %}
+        </ol>
+        {% if not gold_set.is_frozen %}
+            <button type="submit"
+                    name="reading"
+                    value="read">{% translate "Save, mark as read, open the next" %}</button>
+            <button type="submit" name="reading" value="unfinished">{% translate "Save as not finished" %}</button>
+        {% endif %}
+    </form>
+{% endblock content %}

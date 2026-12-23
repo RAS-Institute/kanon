@@ -1,0 +1,52 @@
+{% load i18n %}
+<dl>
+    <dt>{% translate "Catalogue version" %}</dt>
+    <dd>
+        {{ gold_set.catalogue_version }}
+        {% if gold_set.catalogue_version.state == "withdrawn" %}({% translate "withdrawn" %}){% endif %}
+        · {% translate "hash" %} <code>{{ gold_set.catalogue_version.bundle_hash }}</code>
+    </dd>
+    {% if gold_set.imported_by %}
+        <dt>{% translate "Labels" %}</dt>
+        <dd>
+            {% blocktranslate with person=gold_set.imported_by.shown_name %}Imported from a file by {{ person }}{% endblocktranslate %}
+        </dd>
+    {% endif %}
+    <dt>{% translate "National layers" %}</dt>
+    <dd>
+        {% translate "None: a gold set names a catalogue version only" %}
+    </dd>
+    <dt>{% translate "Embedding model" %}</dt>
+    <dd>
+        {{ run.space.model_name }} · {% translate "space" %} <code>{{ run.space.fingerprint }}</code>
+    </dd>
+    <dt>{% translate "Rerank model" %}</dt>
+    <dd>
+        {% if run.rerank_model_name %}
+            {{ run.rerank_model_name }}
+            {% if run.rerank_name_declared %}
+                ({% translate "name declared by the operator, not confirmed by the provider" %})
+            {% endif %}
+        {% else %}
+            {% translate "None" %}
+        {% endif %}
+    </dd>
+    <dt>{% translate "Floor score the figures were computed under" %}</dt>
+    <dd>
+        {% if run.floor_score is None %}
+            {% translate "None" %}
+        {% else %}
+            {{ run.floor_score|floatformat:2 }}
+        {% endif %}
+    </dd>
+    <dt>{% translate "Parameters" %}</dt>
+    <dd>
+        {% for name, value in run.parameters.items %}
+            <code>{{ name }}={{ value }}</code>
+        {% endfor %}
+    </dd>
+    <dt>{% translate "Kanon version" %}</dt>
+    <dd>
+        {{ run.kanon_version }}
+    </dd>
+</dl>

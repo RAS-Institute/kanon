@@ -1,0 +1,15 @@
+key: nis2:art23-4-d
+locator:
+  article: '23'
+  paragraph: '4'
+  point: d
+title: Final report within one month
+text:
+  language: en
+  verbatim: 'a final report not later than one month after the submission of the incident notification
+    under point (b), including the following: (i) a detailed description of the incident, including
+    its severity and impact; (ii) the type of threat or root cause that is likely to have triggered
+    the incident; (iii) applied and ongoing mitigation measures; (iv) where applicable, the cross-border
+    impact of the incident'
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 23(4)(d)

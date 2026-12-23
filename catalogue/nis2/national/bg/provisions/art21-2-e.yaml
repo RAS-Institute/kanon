@@ -1,0 +1,30 @@
+requirement: nis2:art21-2-e
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-5
+  locator: чл. 22, ал. 2, т. 5
+  relation: implements
+  text:
+    language: bg
+    verbatim: сигурност при придобиването на мрежови и информационни системи, разработване и поддръжка,
+      включително предприемане на действия при уязвимости и оповестяването им
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 5
+  summary:
+    language: en
+    text: Requires security in acquiring, developing and maintaining systems, including handling and
+      disclosing vulnerabilities.
+    origin: machine
+- key: bg:zks:art22-2-11
+  locator: чл. 22, ал. 2, т. 11
+  relation: goes_beyond
+  text:
+    language: bg
+    verbatim: управление на измененията на информационните активи
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 11
+  summary:
+    language: en
+    text: Adds the management of changes to information assets, which the Directive does not list
+      as a point of its own.
+    origin: machine

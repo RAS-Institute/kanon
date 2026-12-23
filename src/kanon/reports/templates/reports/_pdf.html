@@ -1,0 +1,20 @@
+{% load i18n %}
+{# The PDF of a report: its download once the worker has written it, else its state and a way to ask again. #}
+{% if pdf.state == "ready" %}
+    <a href="{% url 'reports:download' report.public_id 'pdf' %}">{% translate "PDF" %}</a>
+{% else %}
+    <p>
+        {% if pdf.state == "failed" %}
+            {% translate "PDF not prepared." %} {{ pdf.failure_reason }}
+        {% else %}
+            {% translate "PDF being prepared. Reload the page to see it." %}
+        {% endif %}
+    </p>
+    {% if can_decide %}
+        <form method="post"
+              action="{% url 'reports:ask-for-pdf' report.public_id %}">
+            {% csrf_token %}
+            <button type="submit">{% translate "Ask for the PDF again" %}</button>
+        </form>
+    {% endif %}
+{% endif %}

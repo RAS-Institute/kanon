@@ -1,0 +1,45 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Catalogue validation" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Catalogue validation" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            Accept or reject each record against its source. A decision applies to the exact text you
+            read: if a later upload changes a record, it is unvalidated again.
+        {% endblocktranslate %}
+    </p>
+    {% if versions %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Version" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Unvalidated" %}</th>
+                    <th scope="col">{% translate "Accepted" %}</th>
+                    <th scope="col">{% translate "Rejected" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row, layer_rows in versions %}
+                    <tr>
+                        <th scope="row">
+                            <a href="{% url 'catalogue:validation-version' row.version.framework row.version.version %}">{{ row.version }}</a>
+                        </th>
+                        {% include "catalogue/_counts.html" %}
+                    </tr>
+                    {% for row in layer_rows %}
+                        <tr>
+                            <td class="layer">{{ row.version.member_state }} {{ row.version.version }}</td>
+                            {% include "catalogue/_counts.html" %}
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No catalogue bundle has been uploaded yet." %}</p>
+    {% endif %}
+{% endblock content %}

@@ -1,0 +1,15 @@
+key: nis2:art23-1-csirt
+locator:
+  article: '23'
+  paragraph: '1'
+  subparagraph: '1'
+  sentence: '1'
+title: Notification of significant incidents to the CSIRT or competent authority
+text:
+  language: en
+  verbatim: Each Member State shall ensure that essential and important entities notify, without undue
+    delay, its CSIRT or, where applicable, its competent authority in accordance with paragraph 4
+    of any incident that has a significant impact on the provision of their services as referred to
+    in paragraph 3 (significant incident).
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 23(1), first subparagraph

@@ -1,0 +1,46 @@
+{% extends "web/base.html" %}
+{% load i18n relations %}
+{% block title %}
+    {{ catalogue }} · {% translate "Catalogue" %} · Kanon
+{% endblock title %}
+{% block content %}
+    {% include "catalogue/_version_header.html" %}
+    <p>
+        <a href="{% url 'catalogue:browse' %}">{% translate "All published versions" %}</a>
+    </p>
+    <p>
+        {% blocktranslate trimmed %}
+            Each record shows whether a validator has checked its text against the source.
+            Unvalidated records were published without that check.
+        {% endblocktranslate %}
+    </p>
+    {% for validation in records %}
+        {% with record=validation.record %}
+            <article class="record">
+                <h2>
+                    {{ record.record_type.label }} <code>{{ record.key }}</code>
+                    {% if record.layer_version %}({{ record.layer_version.member_state }}){% endif %}
+                </h2>
+                <p>
+                    {% translate "Validation state:" %} <strong>{{ validation.state.label }}</strong>
+                </p>
+                {% if record.layer_version %}
+                    <p>
+                        {% translate "Requirement:" %} <code>{{ record.requirement.key }}</code> {{ record.requirement.title }}
+                        · {% translate "Relation:" %} {{ record.relation|relation_label }}
+                    </p>
+                {% endif %}
+                {% if record.source %}
+                    {% include "catalogue/_quotation.html" with quoted=record heading=record.title|default:"" %}
+                {% else %}
+                    <p>{% translate "No implementing provision was found." %} {{ record.note }}</p>
+                {% endif %}
+                {% if record.summary %}
+                    <p class="not-legal-text">
+                        {% translate "Summary (not legal text):" %} <span lang="{{ record.summary_language }}">{{ record.summary }}</span>
+                    </p>
+                {% endif %}
+            </article>
+        {% endwith %}
+    {% endfor %}
+{% endblock content %}

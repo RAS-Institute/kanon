@@ -1,0 +1,9 @@
+key: example:art2
+locator: {article: "2"}
+title: "Incident reporting"
+text:
+  language: en
+  # The snapshot has a soft hyphen inside "without"; it is removed before the comparison.
+  verbatim: "report a significant incident to the competent authority without undue delay"
+  source: example-act
+  source_locator: "Article 2"

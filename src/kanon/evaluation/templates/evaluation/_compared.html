@@ -1,0 +1,14 @@
+{% load i18n %}
+{% translate "Not defined" as not_defined %}
+{% for row in rows %}
+    <tr>
+        <th scope="row">{{ scope|default:row.language|default:not_set }}</th>
+        <td>{{ row.k }}</td>
+        <td>{{ row.first.recall_micro|floatformat:3|default:not_defined }}</td>
+        <td>{{ row.second.recall_micro|floatformat:3|default:not_defined }}</td>
+        <td>{{ row.first.recall_macro|floatformat:3|default:not_defined }}</td>
+        <td>{{ row.second.recall_macro|floatformat:3|default:not_defined }}</td>
+        <td>{{ row.first.reciprocal_rank|floatformat:3|default:not_defined }}</td>
+        <td>{{ row.second.reciprocal_rank|floatformat:3|default:not_defined }}</td>
+    </tr>
+{% endfor %}

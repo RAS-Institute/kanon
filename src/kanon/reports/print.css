@@ -1,0 +1,139 @@
+/* The PDF gap report (kanon.reports.exporters.pdf). The family has a name of its own, which no
+   installed font can answer to; the exporter refuses every address but these two files, and lays
+   the page out where no font of the machine is found. */
+
+@font-face {
+    font-family: "Kanon Report";
+    src: url("fonts/DejaVuSansCondensed.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Kanon Report";
+    src: url("fonts/DejaVuSansCondensed-Bold.ttf");
+    font-weight: 700;
+}
+
+@page {
+    size: A4;
+    margin: 18mm 16mm 20mm;
+
+    @bottom-left {
+        content: string(report-title);
+        font: 7.5pt "Kanon Report";
+        color: #57606a;
+        /* One line, cut short: a long run name must not grow into the page. */
+        width: 80%;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 7.5pt "Kanon Report";
+        color: #57606a;
+    }
+}
+
+body {
+    font-family: "Kanon Report";
+    font-size: 9pt;
+    line-height: 1.45;
+    color: #1b1f24;
+    /* A long word, address or hash breaks instead of running off the page. */
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: 17pt;
+    line-height: 1.25;
+    string-set: report-title content();
+}
+
+h2 {
+    font-size: 13pt;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: 10.5pt;
+    margin-top: 6mm;
+}
+
+h4 {
+    font-size: 9pt;
+    margin: 4mm 0 2mm;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    break-after: avoid;
+}
+
+.requirement {
+    break-before: page;
+}
+
+a {
+    color: #0b5cad;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0;
+    font-size: 8pt;
+}
+
+th,
+td {
+    border: 0.5pt solid #d0d7de;
+    padding: 1.5mm;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f3f5f7;
+    /* A heading's words stay whole; the cells below it give way. */
+    overflow-wrap: normal;
+}
+
+tr {
+    break-inside: avoid;
+}
+
+td p {
+    margin: 0 0 1mm;
+}
+
+.hash {
+    width: 38%;
+    font-size: 7pt;
+}
+
+blockquote {
+    margin: 2mm 0;
+    padding: 0.5mm 0 0.5mm 3mm;
+    border-left: 1.5pt solid #57606a;
+}
+
+dl {
+    margin: 2mm 0;
+}
+
+dt {
+    font-weight: 700;
+    break-after: avoid;
+}
+
+dd {
+    margin: 0 0 1.5mm 4mm;
+}
+
+dd p {
+    margin: 0 0 1mm;
+}

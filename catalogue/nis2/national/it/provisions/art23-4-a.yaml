@@ -1,0 +1,17 @@
+requirement: nis2:art23-4-a
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-5-a
+  locator: art. 25, comma 5, lettera a)
+  relation: implements
+  text:
+    language: it
+    verbatim: senza ingiustificato ritardo, e comunque entro 24 ore da quando sono venuti a conoscenza
+      dell'incidente significativo, una pre-notifica che, ove possibile, indichi se l'incidente significativo
+      possa ritenersi il risultato di atti illegittimi o malevoli o può avere un impatto transfrontaliero
+    source: it-nis-decree
+    source_locator: art. 25, comma 5, lettera a)
+  summary:
+    language: en
+    text: A pre-notification within 24 hours of becoming aware of the significant incident.
+    origin: machine

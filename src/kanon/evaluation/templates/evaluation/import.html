@@ -1,0 +1,23 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Import an exported gold set" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:gold-sets' %}">{% translate "All gold sets" %}</a>
+    </p>
+    <h1>{% translate "Import an exported gold set" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            Upload the gold set's documents first and wait until they are read. The import stores the whole file,
+            or nothing if a label or a mark in it matches no document or passage here. The labels are stored as
+            made by the people you name, so name those who made them.
+        {% endblocktranslate %}
+    </p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit">{% translate "Import" %}</button>
+    </form>
+{% endblock content %}

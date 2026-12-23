@@ -1,0 +1,246 @@
+key: nis2:art21-2-i
+locator:
+  article: '21'
+  paragraph: '2'
+  point: i
+title: Human resources security, access control and asset management
+text:
+  language: en
+  verbatim: human resources security, access control policies and asset management
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(i)
+evidence_examples:
+- key: nis2:art21-2-i:ev-001
+  text:
+    language: en
+    verbatim: List of employees whose roles require specific security skills and their assignment
+      to roles.
+    source: enisa-tig-2025
+    source_locator: Section 10.1.1, page 123
+  guidance_section: 10.1 HUMAN RESOURCES SECURITY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-002
+  text:
+    language: en
+    verbatim: Documented evidence of regular training sessions on security of network and information
+      systems for employees, direct suppliers and service providers, wherever applicable. This includes
+      attendance records, training materials and feedback forms.
+    source: enisa-tig-2025
+    source_locator: Section 10.1.1, page 123
+  guidance_section: 10.1 HUMAN RESOURCES SECURITY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-003
+  text:
+    language: en
+    verbatim: Documented background verification process.
+    source: enisa-tig-2025
+    source_locator: Section 10.2.1, page 125
+  guidance_section: 10.2 VERIFICATION OF BACKGROUND
+  applicability: as_published
+- key: nis2:art21-2-i:ev-004
+  text:
+    language: en
+    verbatim: Results of background verification on employees and, where applicable, direct suppliers
+      and service providers in accordance with point 5.1.4 (c).
+    source: enisa-tig-2025
+    source_locator: Section 10.2.1, page 125
+  guidance_section: 10.2 VERIFICATION OF BACKGROUND
+  applicability: as_published
+- key: nis2:art21-2-i:ev-005
+  text:
+    language: en
+    verbatim: Documents, such as terms and conditions of employment, contracts or agreements, outlining
+      responsibilities and duties still valid after termination of employment or contract.
+    source: enisa-tig-2025
+    source_locator: Section 10.3.1, page 127
+  guidance_section: 10.3 TERMINATION OR CHANGE OF EMPLOYMENT PROCEDURES
+  applicability: as_published
+- key: nis2:art21-2-i:ev-006
+  text:
+    language: en
+    verbatim: Disciplinary process documentation outlining the types of violations that may be subject
+      to disciplinary actions, and what steps to take when a violation occurs.
+    source: enisa-tig-2025
+    source_locator: Section 10.4.1, page 128
+  guidance_section: 10.4 DISCIPLINARY PROCESS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-007
+  text:
+    language: en
+    verbatim: Evidence that the policy has been communicated to all employees, which could include
+      email records, meeting minutes or training session materials.
+    source: enisa-tig-2025
+    source_locator: Section 10.4.1, page 128
+  guidance_section: 10.4 DISCIPLINARY PROCESS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-008
+  text:
+    language: en
+    verbatim: Access control policy document or documents outlining the access control requirements,
+      procedures and responsibilities.
+    source: enisa-tig-2025
+    source_locator: Section 11.1.1, page 131
+  guidance_section: 11.1 ACCESS CONTROL POLICY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-009
+  text:
+    language: en
+    verbatim: Clear definitions of user roles and their corresponding access rights.
+    source: enisa-tig-2025
+    source_locator: Section 11.2.2, page 134
+  guidance_section: 11.2 MANAGEMENT OF ACCESS RIGHTS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-010
+  text:
+    language: en
+    verbatim: A central record (register or database) detailing all granted access rights, including
+      user names, roles, access levels and dates of access changes.
+    source: enisa-tig-2025
+    source_locator: Section 11.2.2, page 134
+  guidance_section: 11.2 MANAGEMENT OF ACCESS RIGHTS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-011
+  text:
+    language: en
+    verbatim: Clear policy on privileged account usage and access rules for privileged accounts.
+    source: enisa-tig-2025
+    source_locator: Section 11.3.1, page 136
+  guidance_section: 11.3 PRIVILEGED ACCOUNTS AND SYSTEM ADMINISTRATION ACCOUNTS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-012
+  text:
+    language: en
+    verbatim: List of users with privileged access and what systems they can access.
+    source: enisa-tig-2025
+    source_locator: Section 11.3.1, page 136
+  guidance_section: 11.3 PRIVILEGED ACCOUNTS AND SYSTEM ADMINISTRATION ACCOUNTS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-013
+  text:
+    language: en
+    verbatim: Audit reports from internal or external security audits that assess compliance with
+      the policy.
+    source: enisa-tig-2025
+    source_locator: Section 11.4.1, page 138
+  guidance_section: 11.4 ADMINISTRATION SYSTEMS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-014
+  text:
+    language: en
+    verbatim: Documented policy or procedure related to identity management, if available.
+    source: enisa-tig-2025
+    source_locator: Section 11.5.1, page 139
+  guidance_section: 11.5 IDENTIFICATION
+  applicability: as_published
+- key: nis2:art21-2-i:ev-015
+  text:
+    language: en
+    verbatim: Reports from internal or external audits verifying that the management of identities
+      aligns with the policy and regulatory requirements.
+    source: enisa-tig-2025
+    source_locator: Section 11.5.1, page 139
+  guidance_section: 11.5 IDENTIFICATION
+  applicability: as_published
+- key: nis2:art21-2-i:ev-016
+  text:
+    language: en
+    verbatim: Access control policy documents outlining secure authentication procedures and technologies.
+    source: enisa-tig-2025
+    source_locator: Section 11.6.1, page 142
+  guidance_section: 11.6 AUTHENTICATION
+  applicability: as_published
+- key: nis2:art21-2-i:ev-017
+  text:
+    language: en
+    verbatim: Logs from authentication systems showing successful and failed authentication attempts,
+      which demonstrate secure implementation.
+    source: enisa-tig-2025
+    source_locator: Section 11.6.1, page 142
+  guidance_section: 11.6 AUTHENTICATION
+  applicability: as_published
+- key: nis2:art21-2-i:ev-018
+  text:
+    language: en
+    verbatim: Documented classification levels for the assets.
+    source: enisa-tig-2025
+    source_locator: Section 12.1.1, page 149
+  guidance_section: 12.1 ASSET CLASSIFICATION
+  applicability: as_published
+- key: nis2:art21-2-i:ev-019
+  text:
+    language: en
+    verbatim: Policy on the proper handling of assets.
+    source: enisa-tig-2025
+    source_locator: Section 12.2.1, page 150
+  guidance_section: 12.2 HANDLING OF ASSETS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-020
+  text:
+    language: en
+    verbatim: User manuals or instructions provided to employees, direct suppliers, service providers
+      and any other third parties who use or handles the entity’s assets.
+    source: enisa-tig-2025
+    source_locator: Section 12.2.1, page 151
+  guidance_section: 12.2 HANDLING OF ASSETS
+  applicability: as_published
+- key: nis2:art21-2-i:ev-021
+  text:
+    language: en
+    verbatim: Documented policy on the management of removable media, including at least the items
+      in point 12.3.2 of the Annex to the regulation.
+    source: enisa-tig-2025
+    source_locator: Section 12.3.1, page 152
+  guidance_section: 12.3 REMOVABLE MEDIA POLICY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-022
+  text:
+    language: en
+    verbatim: User manuals or instructions provided to employees and third parties concerning the
+      correct usage of the removable media.
+    source: enisa-tig-2025
+    source_locator: Section 12.3.1, page 152
+  guidance_section: 12.3 REMOVABLE MEDIA POLICY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-023
+  text:
+    language: en
+    verbatim: Records of reviews or history of changes.
+    source: enisa-tig-2025
+    source_locator: Section 12.4.1, page 154
+  guidance_section: 12.4 ASSET INVENTORY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-024
+  text:
+    language: en
+    verbatim: Records of key metrics tracked, such as the number of assets, types of assets, compliance
+      with inventory policies and the timeliness of updates.
+    source: enisa-tig-2025
+    source_locator: Section 12.4.1, page 154
+  guidance_section: 12.4 ASSET INVENTORY
+  applicability: as_published
+- key: nis2:art21-2-i:ev-025
+  text:
+    language: en
+    verbatim: Documented procedures for the timely return of assets upon termination of employment.
+    source: enisa-tig-2025
+    source_locator: Section 12.5, page 155
+  guidance_section: 12.5 DEPOSIT, RETURN OR DELETION OF ASSETS UPON TERMINATION OF EMPLOYMENT
+  applicability: as_published
+- key: nis2:art21-2-i:ev-026
+  text:
+    language: en
+    verbatim: Logs or records indicating that data on returned assets was deleted according to the
+      procedures.
+    source: enisa-tig-2025
+    source_locator: Section 12.5, page 155
+  guidance_section: 12.5 DEPOSIT, RETURN OR DELETION OF ASSETS UPON TERMINATION OF EMPLOYMENT
+  applicability: as_published
+- key: nis2:art21-2-i:ev-027
+  text:
+    language: en
+    verbatim: Documented policy for physical security measures, including a description of facilities
+      and network and information systems in scope.
+    source: enisa-tig-2025
+    source_locator: Section 13.3.1, page 162
+  guidance_section: 13.3 PERIMETER AND PHYSICAL ACCESS CONTROL
+  applicability: as_published

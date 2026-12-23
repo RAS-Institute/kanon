@@ -1,0 +1,16 @@
+requirement: nis2:art23-4-c
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-5-c
+  locator: art. 25, comma 5, lettera c)
+  relation: implements
+  text:
+    language: it
+    verbatim: su richiesta del CSIRT Italia, una relazione intermedia sui pertinenti aggiornamenti
+      della situazione
+    source: it-nis-decree
+    source_locator: art. 25, comma 5, lettera c)
+  summary:
+    language: en
+    text: An intermediate report when CSIRT Italia asks for one.
+    origin: machine

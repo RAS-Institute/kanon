@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-h
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-h
+  locator: art. 24, comma 2, lettera h)
+  relation: implements
+  text:
+    language: it
+    verbatim: politiche e procedure relative all'uso della crittografia e, ove opportuno, della cifratura
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera h)
+  summary:
+    language: en
+    text: Requires policies and procedures on the use of cryptography and, where appropriate, encryption.
+    origin: machine

@@ -1,0 +1,98 @@
+key: nis2:art21-2-a
+locator:
+  article: '21'
+  paragraph: '2'
+  point: a
+title: Policies on risk analysis and information system security
+text:
+  language: en
+  verbatim: policies on risk analysis and information system security
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(a)
+evidence_examples:
+- key: nis2:art21-2-a:ev-001
+  text:
+    language: en
+    verbatim: Documented policy on the security of network and information systems which contains
+      the elements required by points 1.1.1 (a) to 1.1.1 (k) of the Annex to the regulation.
+    source: enisa-tig-2025
+    source_locator: Section 1.1.1, page 15
+  guidance_section: 1.1 POLICY ON THE SECURITY OF NETWORK AND INFORMATION SYSTEMS
+  applicability: as_published
+- key: nis2:art21-2-a:ev-002
+  text:
+    language: en
+    verbatim: The date of the formal approval by the management bodies of the relevant entities, indicated
+      in the policy on the security of network and information systems.
+    source: enisa-tig-2025
+    source_locator: Section 1.1.1, page 15
+  guidance_section: 1.1 POLICY ON THE SECURITY OF NETWORK AND INFORMATION SYSTEMS
+  applicability: as_published
+- key: nis2:art21-2-a:ev-003
+  text:
+    language: en
+    verbatim: List of security roles, who occupies them and contact information.
+    source: enisa-tig-2025
+    source_locator: Section 1.2.1, page 17
+  guidance_section: 1.2 ROLES, RESPONSIBILITIES AND AUTHORITIES
+  applicability: as_published
+- key: nis2:art21-2-a:ev-004
+  text:
+    language: en
+    verbatim: Formal appointment of the key security roles and responsibilities, for example, listed
+      in the company organigram or management decision, etc.
+    source: enisa-tig-2025
+    source_locator: Section 1.2.1, page 17
+  guidance_section: 1.2 ROLES, RESPONSIBILITIES AND AUTHORITIES
+  applicability: as_published
+- key: nis2:art21-2-a:ev-005
+  text:
+    language: en
+    verbatim: Documented risk management framework.
+    source: enisa-tig-2025
+    source_locator: Section 2.1.1, page 22
+  guidance_section: 2.1 RISK MANAGEMENT FRAMEWORK
+  applicability: as_published
+- key: nis2:art21-2-a:ev-006
+  text:
+    language: en
+    verbatim: Documented results from previous risk assessments.
+    source: enisa-tig-2025
+    source_locator: Section 2.1.1, page 22
+  guidance_section: 2.1 RISK MANAGEMENT FRAMEWORK
+  applicability: as_published
+- key: nis2:art21-2-a:ev-007
+  text:
+    language: en
+    verbatim: Recent compliance review reports.
+    source: enisa-tig-2025
+    source_locator: Section 2.2.1, page 27
+  guidance_section: 2.2 COMPLIANCE MONITORING
+  applicability: as_published
+- key: nis2:art21-2-a:ev-008
+  text:
+    language: en
+    verbatim: Records of the exception request and approval, along with details of the compensatory
+      controls implemented.
+    source: enisa-tig-2025
+    source_locator: Section 2.2.1, page 28
+  guidance_section: 2.2 COMPLIANCE MONITORING
+  applicability: as_published
+- key: nis2:art21-2-a:ev-009
+  text:
+    language: en
+    verbatim: Documented results of the review or audit.
+    source: enisa-tig-2025
+    source_locator: Section 2.3.1, page 29
+  guidance_section: 2.3 INDEPENDENT REVIEW OF INFORMATION AND NETWORK SECURITY
+  applicability: as_published
+- key: nis2:art21-2-a:ev-010
+  text:
+    language: en
+    verbatim: Evidence of the competences of the independent reviewers, for example professional experience
+      and academic qualifications, certifications such as certified information systems auditor, certified
+      information systems security professional, certified information security manager, etc.
+    source: enisa-tig-2025
+    source_locator: Section 2.3.1, page 29
+  guidance_section: 2.3 INDEPENDENT REVIEW OF INFORMATION AND NETWORK SECURITY
+  applicability: as_published

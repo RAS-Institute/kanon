@@ -1,0 +1,84 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Model profiles" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Model profiles" %}</h1>
+    {% include "ai/_nav.html" %}
+    <p>
+        {% translate "An embedding profile can be activated only while its latest connection test passed; a failed test means testing it again, and a test refused before any call changes nothing. A change of a provider's base URL or wire format retires its profiles for good: add a new profile for the new endpoint." %}
+    </p>
+    {% if profiles %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Model" %}</th>
+                    <th scope="col">{% translate "Role" %}</th>
+                    <th scope="col">{% translate "Provider" %}</th>
+                    <th scope="col">{% translate "Dimensions" %}</th>
+                    <th scope="col">{% translate "Query prefix" %}</th>
+                    <th scope="col">{% translate "Passage prefix" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for profile in profiles %}
+                    <tr>
+                        <td>{{ profile.model_name }}</td>
+                        <td>{{ profile.get_role_display }}</td>
+                        <td>{{ profile.provider.name }}</td>
+                        <td>
+                            {% if profile.dimensions %}
+                                {{ profile.dimensions }}
+                            {% else %}
+                                {% translate "Not measured" %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <code>{{ profile.query_prefix }}</code>
+                        </td>
+                        <td>
+                            <code>{{ profile.passage_prefix }}</code>
+                        </td>
+                        <td>
+                            {% if profile.is_active %}
+                                {% translate "Active" %}
+                            {% elif profile.endpoint_changed %}
+                                {% translate "Retired: its provider's endpoint changed" %}
+                            {% else %}
+                                {% translate "Inactive" %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post"
+                                  action="{% url 'ai:test-connection' profile.public_id %}">
+                                {% csrf_token %}
+                                <button type="submit">{% translate "Test connection" %}</button>
+                            </form>
+                            {% if profile.is_active %}
+                                <form method="post"
+                                      action="{% url 'ai:deactivate-profile' profile.public_id %}">
+                                    {% csrf_token %}
+                                    <button type="submit">{% translate "Deactivate" %}</button>
+                                </form>
+                            {% elif not profile.endpoint_changed %}
+                                <form method="post"
+                                      action="{% url 'ai:activate-profile' profile.public_id %}">
+                                    {% csrf_token %}
+                                    <button type="submit">{% translate "Activate" %}</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No model profile is configured yet." %}</p>
+    {% endif %}
+    <p>
+        <a href="{% url 'ai:add-profile' %}">{% translate "Add a model profile" %}</a>
+    </p>
+{% endblock content %}

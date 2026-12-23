@@ -1,0 +1,17 @@
+requirement: nis2:art21-2-c
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-c
+  locator: art. 24, comma 2, lettera c)
+  relation: implements
+  text:
+    language: it
+    verbatim: continuità operativa, ivi inclusa la gestione di backup, il ripristino in caso di disastro,
+      ove applicabile, e gestione delle crisi
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera c)
+  summary:
+    language: en
+    text: Requires business continuity, including backup management, recovery after disasters and
+      crisis management.
+    origin: machine

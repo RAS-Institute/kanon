@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-i
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-9
+  locator: чл. 22, ал. 2, т. 9
+  relation: implements
+  text:
+    language: bg
+    verbatim: сигурност на човешките ресурси, политики за контрол на достъпа и управление на активи
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 9
+  summary:
+    language: en
+    text: Requires human resources security, access control policies and asset management.
+    origin: machine

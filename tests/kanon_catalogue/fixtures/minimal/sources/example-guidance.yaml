@@ -1,0 +1,9 @@
+key: example-guidance
+kind: guidance
+title: "Example Guidance on Network Resilience"
+identifier: "EXAMPLE-GUIDANCE-1"
+url: "https://example.org/example-guidance"
+language: en
+fetched_at: 2026-12-01
+snapshot_sha256: 063ee1ca9be339ab083f54897badfe617ca23bcaaa889d1ef7a5bd59073b46e1
+licence: "Invented for tests; no rights reserved"

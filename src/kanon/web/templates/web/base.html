@@ -1,0 +1,64 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Kanon{% endblock title %}</title>
+        <link rel="stylesheet" href="{% static 'web/kanon.css' %}">
+        {# The Content-Security-Policy refuses the style element htmx would add, and eval. #}
+        <meta name="htmx-config"
+              content='{"includeIndicatorStyles": false, "allowEval": false}'>
+        <script src="{% static 'web/htmx.min.js' %}" defer></script>
+        {% block scripts %}
+        {% endblock scripts %}
+    </head>
+    <body>
+        <a class="skip-link" href="#main">{% translate "Skip to main content" %}</a>
+        <header class="site-header">
+            <nav aria-label="{% translate 'Main' %}">
+                <a class="brand" href="{% url 'web:home' %}">Kanon</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:organisations' %}">
+                        {% if request.membership %}
+                            {{ request.membership.organisation.name }}
+                        {% else %}
+                            {% translate "Choose an organisation" %}
+                        {% endif %}
+                    </a>
+                    {% if request.membership %}
+                        <a href="{% url 'documents:list' %}">{% translate "Documents" %}</a>
+                        <a href="{% url 'matching:runs' %}">{% translate "Assessment runs" %}</a>
+                        {% if request.membership.organisation.is_evaluation %}
+                            <a href="{% url 'evaluation:gold-sets' %}">{% translate "Gold sets" %}</a>
+                        {% endif %}
+                        <a href="{% url 'accounts:members' %}">{% translate "Members" %}</a>
+                    {% endif %}
+                    <a href="{% url 'catalogue:browse' %}">{% translate "Catalogue" %}</a>
+                    {% if may_validate_catalogue %}
+                        <a href="{% url 'catalogue:validation' %}">{% translate "Validation" %}</a>
+                    {% endif %}
+                    <a href="{% url 'accounts:tokens' %}">{% translate "API tokens" %}</a>
+                    {% if may_configure_models %}
+                        <a href="{% url 'ai:status' %}">{% translate "Model providers" %}</a>
+                    {% endif %}
+                    {% if may_lift_lockouts %}
+                        <a href="{% url 'accounts:lockouts' %}">{% translate "Locked logins" %}</a>
+                    {% endif %}
+                    <a href="{% url 'accounts:password' %}">{% translate "Password" %}</a>
+                    <form class="logout" method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">{% translate "Log out" %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main id="main" tabindex="-1">
+            {% include "web/_messages.html" %}
+            {% block content %}
+            {% endblock content %}
+        </main>
+    </body>
+</html>

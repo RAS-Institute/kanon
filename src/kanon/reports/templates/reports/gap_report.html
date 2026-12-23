@@ -1,0 +1,331 @@
+{% load gap_report i18n relations tz %}
+{% comment %}
+    The PDF gap report's page source: laid out by WeasyPrint with print.css, never sent to a
+    browser. It shows the stored snapshot and nothing else. Quoted text has an empty `lang`:
+    the snapshot does not record its language, and it must not be read as the page's English.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>{% translate "Gap report" %}: {{ report.run.name }}</title>
+        <meta name="dcterms.created"
+              content="{{ report.provenance.generated_at|utc|date:'Y-m-d\TH:i:s\Z' }}">
+    </head>
+    <body>
+        <h1>{% translate "Gap report" %}: {{ report.run.name }}</h1>
+        {% if marker %}
+            <p>
+                {% blocktranslate trimmed %}
+                    Characters are missing from this PDF: {{ marker }} stands where its fonts cannot show a
+                    character. The JSON export of this report holds the full text.
+                {% endblocktranslate %}
+            </p>
+        {% endif %}
+        {% with provenance=report.provenance %}
+            <section>
+                <h2>{% translate "Provenance" %}</h2>
+                <dl>
+                    <dt>{% translate "Organisation" %}</dt>
+                    <dd>
+                        {{ report.organisation.name }}
+                    </dd>
+                    <dt>{% translate "Assessment run" %}</dt>
+                    <dd>
+                        {{ report.run.name }} ({{ report.run.id }})
+                    </dd>
+                    <dt>{% translate "Generated" %}</dt>
+                    <dd>
+                        {{ provenance.generated_at|utc|date:"Y-m-d H:i:s" }} UTC
+                    </dd>
+                    <dt>{% translate "Kanon version" %}</dt>
+                    <dd>
+                        {{ provenance.kanon_version }}
+                    </dd>
+                    <dt>{% translate "Embedding model" %}</dt>
+                    <dd>
+                        {{ provenance.embedding_model.name }}
+                        ({% translate "embedding space" %} {{ provenance.embedding_model.space_fingerprint }})
+                    </dd>
+                    <dt>{% translate "Rerank model" %}</dt>
+                    <dd>
+                        {% if provenance.reranking_model %}
+                            {{ provenance.reranking_model.name }}
+                            {% if provenance.reranking_model.name_source == "declared_by_operator" %}
+                                ({% translate "name declared by the operator, not confirmed by the provider" %})
+                            {% endif %}
+                        {% else %}
+                            {% translate "None" %}
+                        {% endif %}
+                    </dd>
+                    <dt>{% translate "Chunker version" %}</dt>
+                    <dd>
+                        {{ provenance.chunker_version }}
+                    </dd>
+                    <dt>{% translate "Run parameters" %}</dt>
+                    <dd>
+                        {% for name, value in provenance.run_parameters.items %}
+                            {{ name }} = {{ value }}{% if not forloop.last %};{% endif %}
+                        {% endfor %}
+                    </dd>
+                    <dt>{% translate "Floor score" %}</dt>
+                    <dd>
+                        {% if provenance.floor_score is None %}
+                            {% translate "None" %}
+                        {% else %}
+                            {{ provenance.floor_score }} ({% translate "passages less similar were not proposed" %})
+                        {% endif %}
+                    </dd>
+                </dl>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{% translate "Catalogue and national layers" %}</th>
+                            <th scope="col">{% translate "Version" %}</th>
+                            <th scope="col">{% translate "Bundle hash (SHA-256)" %}</th>
+                            <th scope="col">{% translate "Records accepted by a validator" %}</th>
+                            <th scope="col">{% translate "Rejected" %}</th>
+                            <th scope="col">{% translate "Unvalidated" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ provenance.catalogue.framework }}</td>
+                            <td>{{ provenance.catalogue.version }}</td>
+                            <td class="hash">{{ provenance.catalogue.bundle_hash }}</td>
+                            <td>{{ provenance.catalogue.validation.accepted }}</td>
+                            <td>{{ provenance.catalogue.validation.rejected }}</td>
+                            <td>{{ provenance.catalogue.validation.unvalidated }}</td>
+                        </tr>
+                        {% for layer in provenance.national_layers %}
+                            <tr>
+                                <td>{% translate "National layer" %} {{ layer.member_state }}</td>
+                                <td>{{ layer.version }}</td>
+                                <td class="hash">{{ layer.bundle_hash }}</td>
+                                <td>{{ layer.validation.accepted }}</td>
+                                <td>{{ layer.validation.rejected }}</td>
+                                <td>{{ layer.validation.unvalidated }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if provenance.catalogue.withdrawn %}
+                    <p>
+                        <strong>{% translate "Withdrawn when the report was generated" %}:</strong>
+                        {{ provenance.catalogue.framework }} {{ provenance.catalogue.version }}
+                    </p>
+                {% endif %}
+                {% for layer in provenance.national_layers %}
+                    {% if layer.withdrawn %}
+                        <p>
+                            <strong>{% translate "Withdrawn when the report was generated" %}:</strong>
+                            {% translate "National layer" %} {{ layer.member_state }} {{ layer.version }}
+                        </p>
+                    {% endif %}
+                {% endfor %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{% translate "Document" %}</th>
+                            <th scope="col">{% translate "File name" %}</th>
+                            <th scope="col">{% translate "SHA-256" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for document in report.documents %}
+                            <tr>
+                                <td lang="">{{ document.title }}</td>
+                                <td lang="">{{ document.original_filename }}</td>
+                                <td class="hash">{{ document.sha256 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p>
+                    {% translate "Documents this run read that had been deleted when the report was generated" %}: {{ report.deleted_documents }}
+                </p>
+            </section>
+            <section>
+                <h2>{% translate "Disclaimer" %}</h2>
+                <p>{{ report.disclaimer }}</p>
+            </section>
+            <section>
+                <h2>{% translate "Summary" %}</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{% translate "Requirement" %}</th>
+                            <th scope="col">{% translate "Coverage status" %}</th>
+                            {% for layer in provenance.national_layers %}
+                                <th scope="col">{% translate "National provisions" %}, {{ layer.member_state }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for requirement in report.requirements %}
+                            <tr>
+                                <td>
+                                    <a href="#requirement-{{ forloop.counter }}">{{ requirement.key }} {{ requirement.title }}</a>
+                                </td>
+                                <td>{{ requirement.status|status_label }}</td>
+                                {% for national in requirement.national %}
+                                    <td>
+                                        {% for provision in national.provisions %}
+                                            <p>
+                                                {% if provision.locator %}{{ provision.locator }}:{% endif %}
+                                                {{ provision.relation|relation_label }} ({{ provision.validation_state.label }})
+                                            </p>
+                                        {% empty %}
+                                            {% translate "No provision recorded" %}
+                                        {% endfor %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p>
+                    {% translate "The status describes the review of the documents in this run; it is not a finding about the organisation." %}
+                </p>
+                <dl>
+                    {% for status in statuses %}
+                        <dt>{{ status.label }}</dt>
+                        <dd>
+                            {{ status.definition }}
+                        </dd>
+                    {% endfor %}
+                </dl>
+            </section>
+        {% endwith %}
+        {% for requirement in report.requirements %}
+            <section class="requirement" id="requirement-{{ forloop.counter }}">
+                <h2>{{ requirement.key }}: {{ requirement.title }}</h2>
+                <blockquote lang="">
+                    {{ requirement.text|linebreaksbr }}
+                </blockquote>
+                <dl>
+                    {% include "reports/_source.html" with source=requirement.source %}
+                    <dt>{% translate "Validation state" %}</dt>
+                    <dd>
+                        {{ requirement.validation_state.label }}
+                    </dd>
+                    <dt>{% translate "Coverage status" %}</dt>
+                    <dd>
+                        {{ requirement.status|status_label }}
+                    </dd>
+                    <dt>{% translate "Proposals rejected" %}</dt>
+                    <dd>
+                        {{ requirement.rejected_proposals }}
+                    </dd>
+                    <dt>{% translate "Proposals awaiting review" %}</dt>
+                    <dd>
+                        {{ requirement.undecided_proposals }}
+                    </dd>
+                </dl>
+                <h3>{% translate "Accepted evidence" %}</h3>
+                {% for evidence in requirement.accepted_evidence %}
+                    {% with place=evidence.locator|passage_place %}
+                        <h4 lang="">
+                            {{ evidence.document_title }}
+                            {% if place %}· {{ place }}{% endif %}
+                        </h4>
+                    {% endwith %}
+                    <blockquote lang="">
+                        {{ evidence.passage_text|linebreaksbr }}
+                    </blockquote>
+                    <dl>
+                        <dt>{% translate "Document SHA-256" %}</dt>
+                        <dd>
+                            {{ evidence.document_sha256 }}
+                        </dd>
+                        <dt>{% translate "Accepted by" %}</dt>
+                        <dd>
+                            {{ evidence.reviewer }}, {{ evidence.decided_at|utc|date:"Y-m-d H:i:s" }} UTC
+                        </dd>
+                        {% if evidence.note %}
+                            <dt>{% translate "Reviewer's note" %}</dt>
+                            <dd lang="">
+                                {{ evidence.note|linebreaksbr }}
+                            </dd>
+                        {% endif %}
+                        <dt>{% translate "Evidence examples covered" %}</dt>
+                        <dd>
+                            {% for example in evidence.evidence_examples %}
+                                <p>
+                                    {{ example.key }}: <span lang="">{{ example.text }}</span>
+                                    ({{ example.source.identifier }}, {{ example.source.locator }}, <a href="{{ example.source.url }}">{{ example.source.url }}</a>; {% translate "validation state" %}: {{ example.validation_state.label }})
+                                </p>
+                            {% empty %}
+                                {% translate "None named: evidence for the requirement in general" %}
+                            {% endfor %}
+                        </dd>
+                    </dl>
+                {% empty %}
+                    <p>{% translate "None accepted" %}</p>
+                {% endfor %}
+                <h3>{% translate "Evidence examples without accepted evidence" %}</h3>
+                {% for example in requirement.uncovered_evidence_examples %}
+                    <h4>{{ example.key }}</h4>
+                    <blockquote lang="">
+                        {{ example.text|linebreaksbr }}
+                    </blockquote>
+                    <dl>
+                        {% include "reports/_source.html" with source=example.source %}
+                        <dt>{% translate "Validation state" %}</dt>
+                        <dd>
+                            {{ example.validation_state.label }}
+                        </dd>
+                    </dl>
+                {% empty %}
+                    <p>{% translate "None" %}</p>
+                {% endfor %}
+                {% for national in requirement.national %}
+                    <h3>{% translate "National provisions" %}, {{ national.member_state }}</h3>
+                    {% for provision in national.provisions %}
+                        <h4>
+                            {% if provision.locator %}
+                                <span lang="">{{ provision.locator }}</span>
+                            {% else %}
+                                {% translate "No implementing provision was found." %}
+                            {% endif %}
+                        </h4>
+                        {% if provision.text %}<blockquote lang="">{{ provision.text|linebreaksbr }}</blockquote>{% endif %}
+                        <dl>
+                            <dt>{% translate "Relation" %}</dt>
+                            <dd>
+                                {{ provision.relation|relation_label }}
+                            </dd>
+                            <dt>{% translate "Validation state" %}</dt>
+                            <dd>
+                                {{ provision.validation_state.label }}
+                            </dd>
+                            {% if provision.source %}
+                                {% include "reports/_source.html" with source=provision.source %}
+                            {% endif %}
+                            {% if provision.note %}
+                                <dt>{% translate "Note" %}</dt>
+                                <dd>
+                                    {{ provision.note|linebreaksbr }}
+                                </dd>
+                            {% endif %}
+                            {% if provision.summary %}
+                                <dt>
+                                    {% if provision.summary.origin == "machine" %}
+                                        {% translate "Summary, machine-written, not legal text" %}
+                                    {% else %}
+                                        {% translate "Summary, written by a person, not legal text" %}
+                                    {% endif %}
+                                </dt>
+                                <dd>
+                                    {{ provision.summary.text }}
+                                </dd>
+                            {% endif %}
+                        </dl>
+                    {% empty %}
+                        <p>{% translate "No provision recorded" %}</p>
+                    {% endfor %}
+                {% endfor %}
+            </section>
+        {% endfor %}
+    </body>
+</html>

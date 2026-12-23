@@ -1,0 +1,9 @@
+key: xx-example-law
+kind: national_act
+title: "Example National Law"
+identifier: "XX-EXAMPLE-LAW-5"
+url: "https://example.org/xx-example-law"
+language: en
+fetched_at: 2026-12-01
+snapshot_sha256: 1e78758502f279503af1b5c98aa5ad684d0b7e8f68dc221434148fd0525c0991
+licence: "Invented for tests; no rights reserved"

@@ -1,0 +1,18 @@
+requirement: nis2:art21-2-j
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-l
+  locator: art. 24, comma 2, lettera l)
+  relation: implements
+  text:
+    language: it
+    verbatim: uso di soluzioni di autenticazione a più fattori o di autenticazione continua, di comunicazioni
+      vocali, video e testuali protette, e di sistemi di comunicazione di emergenza protetti da parte
+      del soggetto al proprio interno, ove opportuno
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera l)
+  summary:
+    language: en
+    text: Requires multi-factor or continuous authentication, secured communications and secured emergency
+      communication, where appropriate.
+    origin: machine

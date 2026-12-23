@@ -1,0 +1,25 @@
+Texts reused in the requirement catalogue. Each snapshot in nis2/snapshots/ is a text extraction of
+the source named here, fetched on 23 December 2026. nis2/sources/ gives the address and the SHA-256
+of each. Only the English text published in the Official Journal of the European Union, and the
+national texts published in the State Gazette (Държавен вестник) and the Gazzetta Ufficiale, are
+authentic. The requirement titles and the English summaries of national provisions are Kanon's own,
+written by a machine, and are not legal text.
+
+Directive (EU) 2022/2555 (NIS 2 Directive), consolidated text of 27 December 2022
+  Source:  Publications Office of the European Union, CELEX 02022L2555-20221227
+  Licence: © European Union; reuse authorised under Commission Decision 2011/833/EU with
+           acknowledgement of the source. The consolidated text has no legal effect.
+
+Technical Implementation Guidance on Commission Implementing Regulation (EU) 2024/2690, version 1.0
+  Source:  European Union Agency for Cybersecurity (ENISA), June 2025
+  Licence: © ENISA, 2025; Creative Commons Attribution 4.0 International (CC BY 4.0),
+           https://creativecommons.org/licenses/by/4.0/
+  Changes: text extracted from the PDF; a selection of its examples of evidence is quoted.
+
+Закон за киберсигурност (Bulgaria), as last amended by State Gazette 55 of 16 June 2026
+  Source:  consolidated text published by the Communications Regulation Commission of Bulgaria
+  Licence: normative act, outside copyright (Copyright and Related Rights Act, Article 4(1))
+
+Decreto legislativo 4 settembre 2024, n. 138 (Italy), Articles 23 to 26
+  Source:  Normattiva, text in force since 16 October 2024
+  Licence: official act of the State, outside copyright (Law 633/1941, Article 5)

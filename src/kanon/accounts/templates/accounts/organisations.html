@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Organisations" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Choose an organisation" %}</h1>
+    {% if memberships %}
+        <ul class="organisations">
+            {% for membership in memberships %}
+                <li>
+                    <form method="post"
+                          action="{% url 'accounts:switch-organisation' membership.organisation.public_id %}">
+                        {% csrf_token %}
+                        <button type="submit">{{ membership.organisation.name }}</button>
+                        <span>({{ membership.get_role_display }})</span>
+                        {% if membership == request.membership %}
+                            <strong>{% translate "current" %}</strong>
+                        {% endif %}
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>{% translate "You are not a member of any organisation yet. Ask an owner to add you." %}</p>
+    {% endif %}
+    {% if organisation_form %}
+        <h2>{% translate "Create an organisation" %}</h2>
+        <form method="post" action="{% url 'accounts:create-organisation' %}">
+            {% csrf_token %}
+            {{ organisation_form.as_div }}
+            <button type="submit">{% translate "Create, with me as its first owner" %}</button>
+        </form>
+    {% endif %}
+{% endblock content %}

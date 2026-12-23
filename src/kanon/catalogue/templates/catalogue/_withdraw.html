@@ -1,0 +1,6 @@
+{% load i18n %}
+<form method="post" action="{{ action }}">
+    {% csrf_token %}
+    {{ row.withdraw_form.as_div }}
+    <button type="submit">{% translate "Withdraw" %}</button>
+</form>

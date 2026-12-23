@@ -1,0 +1,17 @@
+requirement: nis2:art21-2-c
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-3
+  locator: чл. 22, ал. 2, т. 3
+  relation: implements
+  text:
+    language: bg
+    verbatim: непрекъснатост на стопанската дейност, като управление на съхраняването на резервни
+      копия на данните и възстановяване след бедствия, и управление на кризи
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 3
+  summary:
+    language: en
+    text: Requires business continuity, including backup management, recovery after disasters and
+      crisis management.
+    origin: machine

@@ -1,0 +1,60 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Members" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% blocktranslate with name=organisation.name %}Members of {{ name }}{% endblocktranslate %}</h1>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">{% translate "Email address" %}</th>
+                <th scope="col">{% translate "Name" %}</th>
+                <th scope="col">{% translate "Role" %}</th>
+                {% if can_manage_members %}
+                    <th scope="col">{% translate "Actions" %}</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for membership in memberships %}
+                <tr>
+                    <td>{{ membership.user.email }}</td>
+                    <td>{{ membership.user.name }}</td>
+                    <td>{{ membership.get_role_display }}</td>
+                    {% if can_manage_members %}
+                        <td>
+                            <form method="post"
+                                  action="{% url 'accounts:change-role' membership.public_id %}">
+                                {% csrf_token %}
+                                <label for="role-{{ membership.public_id }}">{% translate "Role" %}</label>
+                                <select id="role-{{ membership.public_id }}" name="role">
+                                    {% for value, label in roles %}
+                                        <option value="{{ value }}"
+                                                {% if value == membership.role %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit">{% translate "Change role" %}</button>
+                            </form>
+                            <form method="post"
+                                  action="{% url 'accounts:remove-member' membership.public_id %}">
+                                {% csrf_token %}
+                                <button type="submit">{% translate "Remove" %}</button>
+                            </form>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if can_manage_members %}
+        <h2>{% translate "Add a member" %}</h2>
+        <form method="post" action="{% url 'accounts:add-member' %}">
+            {% csrf_token %}
+            {{ add_member_form.as_div }}
+            <button type="submit">{% translate "Add member" %}</button>
+        </form>
+    {% endif %}
+{% endblock content %}

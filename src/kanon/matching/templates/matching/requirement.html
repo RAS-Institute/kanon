@@ -1,0 +1,95 @@
+{% extends "web/base.html" %}
+{% load i18n static passages relations %}
+{% block title %}
+    {{ requirement.key }} · {{ run.name }} · Kanon
+{% endblock title %}
+{% block scripts %}
+    <script src="{% static 'matching/review.js' %}" defer></script>
+{% endblock scripts %}
+{% block content %}
+    <p>
+        <a href="{% url 'matching:run' run.public_id %}">{{ run.name }}</a>
+    </p>
+    <h1><code>{{ requirement.key }}</code> {{ requirement.title }}</h1>
+    {% if can_decide %}
+        <p class="help">
+            {% blocktranslate trimmed %}
+                Keyboard: <kbd>j</kbd> next proposal, <kbd>k</kbd> previous proposal, <kbd>a</kbd> accept (opens the
+                checklist; press Enter to confirm), <kbd>r</kbd> reject, <kbd>u</kbd> reset to undecided. Every action
+                also works with the buttons, without a script.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    <div class="review-columns">
+        <section aria-labelledby="requirement-heading">
+            <h2 id="requirement-heading">{% translate "Requirement" %}</h2>
+            <blockquote lang="{{ requirement.language }}">
+                {{ requirement.text }}
+            </blockquote>
+            <p class="citation">
+                <a href="{{ requirement.source.url }}"
+                   rel="noreferrer">{{ requirement.source.title }}</a>, {{ requirement.source_locator }}
+            </p>
+            <p>
+                {% translate "Validation state:" %} <strong>{{ requirement_validation.state.label }}</strong>
+            </p>
+            <h3>{% translate "National provisions" %}</h3>
+            {% for validation in provisions %}
+                {% with provision=validation.record %}
+                    <h4>
+                        {{ provision.layer_version.member_state }}
+                        {% if provision.locator %}· {{ provision.locator }}{% endif %}
+                    </h4>
+                    <p>
+                        {% translate "Relation:" %} {{ provision.relation|relation_label }} · {% translate "Validation state:" %} {{ validation.state.label }}
+                    </p>
+                    {% if provision.source %}
+                        <blockquote lang="{{ provision.language }}">
+                            {{ provision.text }}
+                        </blockquote>
+                        <p class="citation">
+                            <a href="{{ provision.source.url }}"
+                               rel="noreferrer">{{ provision.source.title }}</a>, {{ provision.source_locator }}
+                        </p>
+                    {% else %}
+                        <p>{% translate "No implementing provision was found." %}</p>
+                    {% endif %}
+                {% endwith %}
+            {% empty %}
+                <p>{% translate "This run covers no Member State." %}</p>
+            {% endfor %}
+            {% include "matching/_evidence_checklist.html" %}
+        </section>
+        {% include "matching/_review.html" %}
+    </div>
+    {% if can_decide %}
+        <section aria-labelledby="add-heading">
+            <h2 id="add-heading">{% translate "Add a passage the ranking missed" %}</h2>
+            <form method="get">
+                {{ search_form.as_div }}
+                <button type="submit">{% translate "Search" %}</button>
+            </form>
+            {% if search_form.is_bound and not found %}
+                <p>{% translate "No passage of this run matches those words." %}</p>
+            {% endif %}
+            {% if found %}
+                <ol class="passages">
+                    {% for passage in found %}
+                        <li>
+                            <p class="locator">{{ passage.document.title }} · {{ passage|passage_locator }}</p>
+                            <blockquote>
+                                {{ passage.text|linebreaksbr }}
+                            </blockquote>
+                            <form method="post"
+                                  action="{% url 'matching:add-passage' run.public_id requirement.key %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="passage" value="{{ passage.pk }}">
+                                <button type="submit">{% translate "Propose this passage" %}</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock content %}

@@ -1,0 +1,140 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Evaluation" %} · {{ gold_set.name }} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:evaluations' gold_set.public_id %}">{% blocktranslate with name=gold_set.name %}All evaluations of {{ name }}{% endblocktranslate %}</a>
+    </p>
+    <h1>{% blocktranslate with name=gold_set.name %}Evaluation against {{ name }}{% endblocktranslate %}</h1>
+    <p>
+        {% translate "State:" %} <strong>{{ run.get_state_display }}</strong>
+    </p>
+    {% if run.failure_reason %}<p role="alert">{{ run.failure_reason }}</p>{% endif %}
+    {% if results %}
+        {% if results.documents_deleted %}
+            <p role="alert">
+                {% blocktranslate trimmed with deleted=results.documents_deleted left=results.documents %}
+                    These are not figures of the whole gold set. Documents deleted before this evaluation: {{ deleted }},
+                    and their labels with them. The figures cover the {{ left }} that were left.
+                {% endblocktranslate %}
+            </p>
+        {% endif %}
+        <h2>{% translate "What was measured" %}</h2>
+        <dl>
+            <dt>{% translate "Documents" %}</dt>
+            <dd>
+                {{ results.documents }}
+            </dd>
+            <dt>{% translate "Requirements" %}</dt>
+            <dd>
+                {% blocktranslate trimmed with all=results.requirements some=results.overall.requirements %}
+                    {{ all }}, of which {{ some }} with a gold pair
+                {% endblocktranslate %}
+            </dd>
+            <dt>{% translate "Gold pairs" %}</dt>
+            <dd>
+                {{ results.overall.gold_pairs }}
+            </dd>
+            <dt>{% translate "Labellers" %}</dt>
+            <dd>
+                {{ results.labellers }}
+            </dd>
+        </dl>
+        <h2>{% translate "What produced the figures" %}</h2>
+        {% include "evaluation/_provenance.html" %}
+        <h2>{% translate "Figures" %}</h2>
+        {% include "evaluation/_definitions.html" %}
+        <div class="wide-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">{% translate "Document language" %}</th>
+                        <th scope="col">{% translate "Documents" %}</th>
+                        <th scope="col">{% translate "Requirements with a gold pair" %}</th>
+                        <th scope="col">{% translate "Gold pairs" %}</th>
+                        <th scope="col">k</th>
+                        <th scope="col">{% translate "Found in the first k" %}</th>
+                        <th scope="col">{% translate "Recall at k (micro)" %}</th>
+                        <th scope="col">{% translate "Recall at k (macro)" %}</th>
+                        <th scope="col">{% translate "Mean reciprocal rank at k" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% translate "All" as all_languages %}
+                    {% translate "Not set" as not_set %}
+                    {% include "evaluation/_figures.html" with scope=all_languages documents=results.documents figures=results.overall %}
+                    {% for each in results.languages %}
+                        {% include "evaluation/_figures.html" with scope=each.language|default:not_set documents=each.documents figures=each %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <h2>{% translate "Floor score" %}</h2>
+        <p>
+            {% blocktranslate trimmed with gold=results.calibration.gold_pairs_retrieved all=results.overall.gold_pairs others=results.calibration.others_retrieved %}
+                A floor score cuts every passage less similar to the requirement than the floor, before any
+                reranking. With no floor, retrieval found {{ gold }} of the {{ all }} gold pairs, and {{ others }}
+                other pairs of a requirement and a passage. The table says what each floor would cut of these. A
+                gold pair that retrieval did not find is missed under any floor and is not counted as cut.
+            {% endblocktranslate %}
+        </p>
+        {% if results.calibration.floors %}
+            <div class="wide-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{% translate "Floor score" %}</th>
+                            <th scope="col">{% translate "Gold pairs cut" %}</th>
+                            <th scope="col">{% translate "Other pairs cut" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for each in results.calibration.floors %}
+                            <tr>
+                                <th scope="row">{{ each.floor_score|floatformat:2 }}</th>
+                                <td>{{ each.gold_pairs_cut }}</td>
+                                <td>{{ each.others_cut }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+        <p>
+            {% translate "Floor score of this embedding space now:" %}
+            <strong>
+                {% if run.space.floor_score is None %}
+                    {% translate "None" %}
+                {% else %}
+                    {{ run.space.floor_score|floatformat:2 }}
+                {% endif %}
+            </strong>
+        </p>
+        {% if not space_is_current %}
+            <p>
+                {% blocktranslate trimmed %}
+                    This is not the current embedding space, so no new ranking uses its floor score. To set one
+                    that applies, evaluate the gold set again.
+                {% endblocktranslate %}
+            </p>
+        {% endif %}
+        {% if floor_form %}
+            <form method="post"
+                  action="{% url 'evaluation:floor' gold_set.public_id run.public_id %}">
+                {% csrf_token %}
+                {{ floor_form.as_div }}
+                <p class="help">
+                    {% blocktranslate trimmed %}
+                        This applies to every organisation that uses this embedding space, from the next ranking on.
+                        Runs already ranked keep their proposals. Kanon never sets a floor by itself.
+                    {% endblocktranslate %}
+                </p>
+                <button type="submit">{% translate "Set the floor score" %}</button>
+            </form>
+        {% endif %}
+    {% elif not run.failure_reason %}
+        <p>{% translate "The figures appear here once the evaluation is ready. Reload the page to look again." %}</p>
+    {% endif %}
+{% endblock content %}

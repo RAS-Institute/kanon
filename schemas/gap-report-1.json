@@ -1,0 +1,705 @@
+{
+  "$defs": {
+    "AcceptedEvidence": {
+      "additionalProperties": false,
+      "description": "A passage a person accepted as evidence for the requirement, and the evidence examples\nthat person said it covers; none means evidence for the requirement in general.",
+      "properties": {
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "document_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Sha256",
+          "type": "string"
+        },
+        "document_title": {
+          "title": "Document Title",
+          "type": "string"
+        },
+        "evidence_examples": {
+          "items": {
+            "$ref": "#/$defs/ReportedEvidenceExample"
+          },
+          "title": "Evidence Examples",
+          "type": "array"
+        },
+        "locator": {
+          "$ref": "#/$defs/PassageLocator"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "passage_text": {
+          "title": "Passage Text",
+          "type": "string"
+        },
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "passage_text",
+        "document_title",
+        "document_sha256",
+        "locator",
+        "reviewer",
+        "decided_at",
+        "note",
+        "evidence_examples"
+      ],
+      "title": "AcceptedEvidence",
+      "type": "object"
+    },
+    "CatalogueProvenance": {
+      "additionalProperties": false,
+      "description": "The catalogue version the run read, and whether it had been withdrawn when the report was\ngenerated.",
+      "properties": {
+        "bundle_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Bundle Hash",
+          "type": "string"
+        },
+        "framework": {
+          "title": "Framework",
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/ValidationCounts"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "withdrawn": {
+          "title": "Withdrawn",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "framework",
+        "version",
+        "bundle_hash",
+        "withdrawn",
+        "validation"
+      ],
+      "title": "CatalogueProvenance",
+      "type": "object"
+    },
+    "CoverageStatus": {
+      "enum": [
+        "no_evidence_found",
+        "evidence_proposed",
+        "partial",
+        "evidence_accepted"
+      ],
+      "title": "CoverageStatus",
+      "type": "string"
+    },
+    "EmbeddingModel": {
+      "additionalProperties": false,
+      "description": "The model that ordered passages by similarity, and the fingerprint of the embedding space:\nthe model with every setting and version that shaped its vectors.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "space_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Space Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "space_fingerprint"
+      ],
+      "title": "EmbeddingModel",
+      "type": "object"
+    },
+    "MemberStateProvisions": {
+      "additionalProperties": false,
+      "description": "The provisions of one Member State's national layer linked to the requirement.",
+      "properties": {
+        "member_state": {
+          "pattern": "^[A-Z]{2}$",
+          "title": "Member State",
+          "type": "string"
+        },
+        "provisions": {
+          "items": {
+            "$ref": "#/$defs/ReportedProvision"
+          },
+          "title": "Provisions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "member_state",
+        "provisions"
+      ],
+      "title": "MemberStateProvisions",
+      "type": "object"
+    },
+    "ModelNameSource": {
+      "enum": [
+        "named_in_call",
+        "declared_by_operator"
+      ],
+      "title": "ModelNameSource",
+      "type": "string"
+    },
+    "NationalLayerProvenance": {
+      "additionalProperties": false,
+      "description": "The exact version of a Member State's national layer the run read, and whether it had been\nwithdrawn when the report was generated.",
+      "properties": {
+        "bundle_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Bundle Hash",
+          "type": "string"
+        },
+        "member_state": {
+          "pattern": "^[A-Z]{2}$",
+          "title": "Member State",
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/ValidationCounts"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "withdrawn": {
+          "title": "Withdrawn",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "member_state",
+        "version",
+        "bundle_hash",
+        "withdrawn",
+        "validation"
+      ],
+      "title": "NationalLayerProvenance",
+      "type": "object"
+    },
+    "PassageLocator": {
+      "additionalProperties": false,
+      "description": "Where a passage is in its document: its pages, where the format has them, and the\nheadings above it, outermost first.",
+      "properties": {
+        "heading_path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Heading Path",
+          "type": "array"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page End"
+        },
+        "page_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page Start"
+        }
+      },
+      "required": [
+        "page_start",
+        "page_end",
+        "heading_path"
+      ],
+      "title": "PassageLocator",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "What produced the report. `reranking_model` is null when the run reranked nothing.\n`floor_score` is the similarity under which a passage was not proposed, null when the run was\nranked without one.",
+      "properties": {
+        "catalogue": {
+          "$ref": "#/$defs/CatalogueProvenance"
+        },
+        "chunker_version": {
+          "title": "Chunker Version",
+          "type": "string"
+        },
+        "embedding_model": {
+          "$ref": "#/$defs/EmbeddingModel"
+        },
+        "floor_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Floor Score"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "kanon_version": {
+          "title": "Kanon Version",
+          "type": "string"
+        },
+        "national_layers": {
+          "items": {
+            "$ref": "#/$defs/NationalLayerProvenance"
+          },
+          "title": "National Layers",
+          "type": "array"
+        },
+        "reranking_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RerankingModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_parameters": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Run Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kanon_version",
+        "generated_at",
+        "catalogue",
+        "national_layers",
+        "embedding_model",
+        "reranking_model",
+        "run_parameters",
+        "floor_score",
+        "chunker_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvisionSummary": {
+      "additionalProperties": false,
+      "description": "A short description of a provision, written by a machine or a person. Not legal text.",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/SummaryOrigin"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "origin"
+      ],
+      "title": "ProvisionSummary",
+      "type": "object"
+    },
+    "QuotationSource": {
+      "additionalProperties": false,
+      "description": "Where a text is quoted from: the source document's official identifier and URL, and the\nplace in it.",
+      "properties": {
+        "identifier": {
+          "title": "Identifier",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "url",
+        "locator"
+      ],
+      "title": "QuotationSource",
+      "type": "object"
+    },
+    "Relation": {
+      "enum": [
+        "implements",
+        "implements_partially",
+        "goes_beyond",
+        "none_found"
+      ],
+      "title": "Relation",
+      "type": "string"
+    },
+    "ReportedDocument": {
+      "additionalProperties": false,
+      "description": "A document the run read.",
+      "properties": {
+        "original_filename": {
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "original_filename",
+        "sha256"
+      ],
+      "title": "ReportedDocument",
+      "type": "object"
+    },
+    "ReportedEvidenceExample": {
+      "additionalProperties": false,
+      "description": "An example of evidence from the catalogue, quoted from published guidance.",
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/QuotationSource"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "validation_state": {
+          "$ref": "#/$defs/ValidationState"
+        }
+      },
+      "required": [
+        "key",
+        "text",
+        "source",
+        "validation_state"
+      ],
+      "title": "ReportedEvidenceExample",
+      "type": "object"
+    },
+    "ReportedOrganisation": {
+      "additionalProperties": false,
+      "description": "The organisation whose documents the run read.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ReportedOrganisation",
+      "type": "object"
+    },
+    "ReportedProvision": {
+      "additionalProperties": false,
+      "description": "A provision of national law linked to the requirement. With the relation `none_found`,\nthe search found no provision: the locator and the text are empty, the source is null, and\nthe note says where the search was made.",
+      "properties": {
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "relation": {
+          "$ref": "#/$defs/Relation"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuotationSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvisionSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "validation_state": {
+          "$ref": "#/$defs/ValidationState"
+        }
+      },
+      "required": [
+        "locator",
+        "text",
+        "source",
+        "note",
+        "relation",
+        "summary",
+        "validation_state"
+      ],
+      "title": "ReportedProvision",
+      "type": "object"
+    },
+    "ReportedRequirement": {
+      "additionalProperties": false,
+      "description": "A requirement, the status of its evidence, and that evidence. Proposals a person rejected\nor has not decided on are counted, never listed.",
+      "properties": {
+        "accepted_evidence": {
+          "items": {
+            "$ref": "#/$defs/AcceptedEvidence"
+          },
+          "title": "Accepted Evidence",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "locator": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Locator",
+          "type": "object"
+        },
+        "national": {
+          "items": {
+            "$ref": "#/$defs/MemberStateProvisions"
+          },
+          "title": "National",
+          "type": "array"
+        },
+        "rejected_proposals": {
+          "minimum": 0,
+          "title": "Rejected Proposals",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/QuotationSource"
+        },
+        "status": {
+          "$ref": "#/$defs/CoverageStatus"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "uncovered_evidence_examples": {
+          "items": {
+            "$ref": "#/$defs/ReportedEvidenceExample"
+          },
+          "title": "Uncovered Evidence Examples",
+          "type": "array"
+        },
+        "undecided_proposals": {
+          "minimum": 0,
+          "title": "Undecided Proposals",
+          "type": "integer"
+        },
+        "validation_state": {
+          "$ref": "#/$defs/ValidationState"
+        }
+      },
+      "required": [
+        "key",
+        "locator",
+        "title",
+        "text",
+        "source",
+        "validation_state",
+        "status",
+        "accepted_evidence",
+        "uncovered_evidence_examples",
+        "rejected_proposals",
+        "undecided_proposals",
+        "national"
+      ],
+      "title": "ReportedRequirement",
+      "type": "object"
+    },
+    "ReportedRun": {
+      "additionalProperties": false,
+      "description": "The assessment run the report is of.",
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "ReportedRun",
+      "type": "object"
+    },
+    "RerankingModel": {
+      "additionalProperties": false,
+      "description": "The model that reordered the candidates. A name `declared_by_operator` is the operator's\nstatement, which the provider did not confirm.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "name_source": {
+          "$ref": "#/$defs/ModelNameSource"
+        }
+      },
+      "required": [
+        "name",
+        "name_source"
+      ],
+      "title": "RerankingModel",
+      "type": "object"
+    },
+    "SummaryOrigin": {
+      "enum": [
+        "machine",
+        "human"
+      ],
+      "title": "SummaryOrigin",
+      "type": "string"
+    },
+    "ValidationCounts": {
+      "additionalProperties": false,
+      "description": "How many of a version's records a validator accepted, rejected, or has not signed off.",
+      "properties": {
+        "accepted": {
+          "minimum": 0,
+          "title": "Accepted",
+          "type": "integer"
+        },
+        "rejected": {
+          "minimum": 0,
+          "title": "Rejected",
+          "type": "integer"
+        },
+        "unvalidated": {
+          "minimum": 0,
+          "title": "Unvalidated",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unvalidated",
+        "accepted",
+        "rejected"
+      ],
+      "title": "ValidationCounts",
+      "type": "object"
+    },
+    "ValidationState": {
+      "enum": [
+        "unvalidated",
+        "accepted",
+        "rejected"
+      ],
+      "title": "ValidationState",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A gap report of an organisation's documents against a requirement catalogue: per\nrequirement, the evidence a person confirmed and the examples of evidence still without a\nconfirmed passage. `documents` are those the run read that still existed when the report was\ngenerated; `deleted_documents` is how many it read that had been deleted since.",
+  "properties": {
+    "deleted_documents": {
+      "minimum": 0,
+      "title": "Deleted Documents",
+      "type": "integer"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/ReportedDocument"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "organisation": {
+      "$ref": "#/$defs/ReportedOrganisation"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/ReportedRequirement"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "run": {
+      "$ref": "#/$defs/ReportedRun"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "provenance",
+    "disclaimer",
+    "organisation",
+    "run",
+    "documents",
+    "deleted_documents",
+    "requirements"
+  ],
+  "title": "GapReportSnapshot",
+  "type": "object"
+}

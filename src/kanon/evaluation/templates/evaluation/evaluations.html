@@ -1,0 +1,63 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Evaluations" %} · {{ gold_set.name }} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:gold-set' gold_set.public_id %}">{{ gold_set.name }}</a>
+    </p>
+    <h1>{% translate "Evaluations" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            An evaluation ranks the gold set's documents as an assessment run would, with the models active now,
+            and counts how many of the passages people marked it finds. It changes no assessment run.
+        {% endblocktranslate %}
+    </p>
+    {% if can_start %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">{% translate "Start an evaluation" %}</button>
+        </form>
+    {% elif not gold_set.is_frozen %}
+        <p>{% translate "Only a frozen gold set can be evaluated." %}</p>
+    {% endif %}
+    {% if runs %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Evaluation" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Embedding model" %}</th>
+                    <th scope="col">{% translate "Rerank model" %}</th>
+                    <th scope="col">{% translate "Floor score" %}</th>
+                    <th scope="col">{% translate "Started by" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for run in runs %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'evaluation:evaluation' gold_set.public_id run.public_id %}">{{ run }}</a>
+                        </td>
+                        <td>{{ run.get_state_display }}</td>
+                        <td>{{ run.space.model_name }}</td>
+                        <td>{{ run.rerank_model_name|default:"—" }}</td>
+                        <td>{{ run.floor_score|floatformat:2|default:"—" }}</td>
+                        <td>{{ run.started_by }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No evaluation has been started yet." %}</p>
+    {% endif %}
+    {% if compare_form %}
+        <h2>{% translate "Compare two evaluations" %}</h2>
+        <form method="get"
+              action="{% url 'evaluation:compare' gold_set.public_id %}">
+            {{ compare_form.as_div }}
+            <button type="submit">{% translate "Compare" %}</button>
+        </form>
+    {% endif %}
+{% endblock content %}

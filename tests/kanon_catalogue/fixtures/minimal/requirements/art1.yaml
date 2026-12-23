@@ -1,0 +1,20 @@
+key: example:art1
+locator: {article: "1"}
+title: "Inventory of systems"
+text:
+  language: en
+  # Spans a line break in the snapshot: whitespace runs are collapsed before the comparison.
+  verbatim: >-
+    Each entity shall keep an up-to-date inventory of the network and information systems it
+    operates
+  source: example-act
+  source_locator: "Article 1"
+evidence_examples:
+  - key: example:art1:ev-001
+    text:
+      language: en
+      verbatim: "a register of systems with an owner named for each system"
+      source: example-guidance
+      source_locator: "Section 1"
+    guidance_section: "Asset inventory"
+    applicability: as_published

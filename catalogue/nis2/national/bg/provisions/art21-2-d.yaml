@@ -1,0 +1,17 @@
+requirement: nis2:art21-2-d
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-4
+  locator: чл. 22, ал. 2, т. 4
+  relation: implements
+  text:
+    language: bg
+    verbatim: сигурност на веригата за доставка, включително свързани със сигурността аспекти относно
+      взаимовръзките между всеки субект и неговите преки снабдители или доставчици на услуги
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 4
+  summary:
+    language: en
+    text: Requires supply chain security, covering the relations with direct suppliers and service
+      providers.
+    origin: machine

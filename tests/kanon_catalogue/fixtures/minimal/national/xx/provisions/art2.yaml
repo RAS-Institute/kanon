@@ -1,0 +1,6 @@
+requirement: example:art2
+member_state: XX
+provisions:
+  - key: xx:art2:none-found
+    relation: none_found
+    note: "Searched the whole text of the Example National Law; no provision on incident reporting."

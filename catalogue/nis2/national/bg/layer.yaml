@@ -1,0 +1,4 @@
+member_state: BG
+version: '0.1'
+acts:
+- bg-zks

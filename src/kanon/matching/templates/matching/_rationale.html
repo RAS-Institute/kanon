@@ -1,0 +1,46 @@
+{% load i18n %}
+{% url 'matching:rationale' run.public_id proposal.pk as fragment %}
+<section id="rationale"
+         class="rationale"
+         aria-live="polite"
+         aria-labelledby="rationale-heading"
+         {% if polling %}hx-get="{{ fragment }}?poll={{ next_poll }}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+    <h3 id="rationale-heading">{% translate "Why was this proposed?" %}</h3>
+    {% if refusal %}<p role="alert">{{ refusal }}</p>{% endif %}
+    {% if rationale.state == "ready" %}
+        <p>
+            <strong>{% blocktranslate with model=rationale.model_name %}Machine-generated explanation, {{ model }}. It is not a finding.{% endblocktranslate %}</strong>
+        </p>
+        <blockquote class="machine-generated">
+            {{ rationale.text|linebreaksbr }}
+        </blockquote>
+    {% elif rationale.state == "pending" and polling %}
+        <p>
+            {% translate "A chat model is writing the explanation. This part updates when it has finished; reload the page to see it." %}
+        </p>
+    {% elif rationale.state == "pending" %}
+        <p>{% translate "The explanation is still pending. Reload the page later to see it." %}</p>
+    {% elif rationale.state == "failed" %}
+        <p role="alert">
+            {% translate "No explanation was written." %}
+            {{ rationale.failure_reason }}
+        </p>
+    {% endif %}
+    {% if can_decide and offered and rationale.state != "pending" %}
+        {% url 'matching:explain' run.public_id proposal.pk as explain %}
+        <form method="post"
+              action="{{ explain }}"
+              hx-post="{{ explain }}"
+              hx-target="#rationale"
+              hx-swap="outerHTML">
+            {% csrf_token %}
+            <button type="submit">
+                {% if rationale %}
+                    {% translate "Ask again" %}
+                {% else %}
+                    {% translate "Why was this proposed?" %}
+                {% endif %}
+            </button>
+        </form>
+    {% endif %}
+</section>

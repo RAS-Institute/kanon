@@ -1,0 +1,18 @@
+requirement: nis2:art21-2-j
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-10
+  locator: чл. 22, ал. 2, т. 10
+  relation: implements
+  text:
+    language: bg
+    verbatim: използване на многофакторни решения за удостоверяване на автентичността или непрекъснато
+      удостоверяване на автентичността, защитени гласови, видео- и текстови съобщения и защитени системи
+      за спешна комуникация в рамките на субекта, когато е целесъобразно
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 10
+  summary:
+    language: en
+    text: Requires multi-factor or continuous authentication, secured communications and secured emergency
+      communication, where appropriate.
+    origin: machine

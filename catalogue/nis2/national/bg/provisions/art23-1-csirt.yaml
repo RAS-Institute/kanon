@@ -1,0 +1,17 @@
+requirement: nis2:art23-1-csirt
+member_state: BG
+provisions:
+- key: bg:zks:art23-1
+  locator: чл. 23, ал. 1
+  relation: implements
+  text:
+    language: bg
+    verbatim: Съществените и важните субекти уведомяват СЕРИКС за всеки значителен инцидент по образец
+      съгласно наредбите по чл. 3 при условията и по реда на ал. 5.
+    source: bg-zks
+    source_locator: чл. 23, ал. 1
+  summary:
+    language: en
+    text: Essential and important entities notify the sectoral incident response team (СЕРИКС) of
+      every significant incident, using a set form.
+    origin: machine

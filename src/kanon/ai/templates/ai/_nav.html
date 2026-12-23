@@ -1,0 +1,6 @@
+{% load i18n %}
+<nav aria-label="{% translate 'Model providers' %}">
+    <a href="{% url 'ai:status' %}">{% translate "Status" %}</a>
+    <a href="{% url 'ai:providers' %}">{% translate "Providers" %}</a>
+    <a href="{% url 'ai:profiles' %}">{% translate "Model profiles" %}</a>
+</nav>

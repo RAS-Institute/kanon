@@ -1,0 +1,111 @@
+key: nis2:art21-2-b
+locator:
+  article: '21'
+  paragraph: '2'
+  point: b
+title: Incident handling
+text:
+  language: en
+  verbatim: incident handling
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(b)
+evidence_examples:
+- key: nis2:art21-2-b:ev-001
+  text:
+    language: en
+    verbatim: Documented incident handling policy that contains, at least, the elements referred to
+      in point 3.1.2 of the Annex to the regulation.
+    source: enisa-tig-2025
+    source_locator: Section 3.1.1, page 33
+  guidance_section: 3.1 INCIDENT HANDLING POLICY
+  applicability: as_published
+- key: nis2:art21-2-b:ev-002
+  text:
+    language: en
+    verbatim: Documented standards and/or good practices that are taken into consideration for this
+      policy.
+    source: enisa-tig-2025
+    source_locator: Section 3.1.1, page 33
+  guidance_section: 3.1 INCIDENT HANDLING POLICY
+  applicability: as_published
+- key: nis2:art21-2-b:ev-003
+  text:
+    language: en
+    verbatim: Configuration settings of the logging function that serve the identified objectives.
+    source: enisa-tig-2025
+    source_locator: Section 3.2.1, page 37
+  guidance_section: 3.2 MONITORING AND LOGGING
+  applicability: as_published
+- key: nis2:art21-2-b:ev-004
+  text:
+    language: en
+    verbatim: Configuration settings of the logging function in line with documented standards and/or
+      good practices.
+    source: enisa-tig-2025
+    source_locator: Section 3.2.1, page 37
+  guidance_section: 3.2 MONITORING AND LOGGING
+  applicability: as_published
+- key: nis2:art21-2-b:ev-005
+  text:
+    language: en
+    verbatim: Documented mechanism that outlines the process for reporting security events.
+    source: enisa-tig-2025
+    source_locator: Section 3.3.1, page 42
+  guidance_section: 3.3 EVENT REPORTING
+  applicability: as_published
+- key: nis2:art21-2-b:ev-006
+  text:
+    language: en
+    verbatim: Personnel aware of the mechanism and who to contact if they notice something suspicious.
+    source: enisa-tig-2025
+    source_locator: Section 3.3.1, page 42
+  guidance_section: 3.3 EVENT REPORTING
+  applicability: as_published
+- key: nis2:art21-2-b:ev-007
+  text:
+    language: en
+    verbatim: Defined criteria in place.
+    source: enisa-tig-2025
+    source_locator: Section 3.4.1, page 44
+  guidance_section: 3.4 EVENT ASSESSMENT AND CLASSIFICATION
+  applicability: as_published
+- key: nis2:art21-2-b:ev-008
+  text:
+    language: en
+    verbatim: A categorisation system referred to in point 3.1.2 (a) of the Annex to the regulation.
+    source: enisa-tig-2025
+    source_locator: Section 3.4.1, page 44
+  guidance_section: 3.4 EVENT ASSESSMENT AND CLASSIFICATION
+  applicability: as_published
+- key: nis2:art21-2-b:ev-009
+  text:
+    language: en
+    verbatim: Assignment of roles within the incident response team.
+    source: enisa-tig-2025
+    source_locator: Section 3.5.1, page 46
+  guidance_section: 3.5 INCIDENT RESPONSE
+  applicability: as_published
+- key: nis2:art21-2-b:ev-010
+  text:
+    language: en
+    verbatim: Documented standards and/or good practices that are taken into account.
+    source: enisa-tig-2025
+    source_locator: Section 3.5.1, page 46
+  guidance_section: 3.5 INCIDENT RESPONSE
+  applicability: as_published
+- key: nis2:art21-2-b:ev-011
+  text:
+    language: en
+    verbatim: Results of root cause analysis.
+    source: enisa-tig-2025
+    source_locator: Section 3.6.1, page 49
+  guidance_section: 3.6 POST-INCIDENT REVIEWS
+  applicability: as_published
+- key: nis2:art21-2-b:ev-012
+  text:
+    language: en
+    verbatim: Individual reports of the handling of significant incidents.
+    source: enisa-tig-2025
+    source_locator: Section 3.6.1, page 49
+  guidance_section: 3.6 POST-INCIDENT REVIEWS
+  applicability: as_published

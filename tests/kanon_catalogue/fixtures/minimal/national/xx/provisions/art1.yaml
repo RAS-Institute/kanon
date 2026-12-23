@@ -1,0 +1,12 @@
+requirement: example:art1
+member_state: XX
+provisions:
+  - key: xx:example-law:s5
+    locator: "Section 5"
+    relation: implements
+    text:
+      language: en
+      verbatim: "An operator keeps a list of its network and information systems"
+      source: xx-example-law
+      source_locator: "Section 5"
+    summary: {language: en, text: "Operators keep and review a list of their systems.", origin: human}

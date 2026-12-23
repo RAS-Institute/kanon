@@ -1,0 +1,62 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Two evaluations" %} · {{ gold_set.name }} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:evaluations' gold_set.public_id %}">{% blocktranslate with name=gold_set.name %}All evaluations of {{ name }}{% endblocktranslate %}</a>
+    </p>
+    <h1>{% blocktranslate with name=gold_set.name %}Two evaluations against {{ name }}{% endblocktranslate %}</h1>
+    {% if not same_documents %}
+        <p role="alert">
+            {% blocktranslate trimmed %}
+                A document was deleted between these evaluations, so they measured different gold pairs, and a
+                difference between their figures may come from that alone.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    {% for run in runs %}
+        <h2>
+            {% if forloop.first %}
+                {% translate "First evaluation" %}
+            {% else %}
+                {% translate "Second evaluation" %}
+            {% endif %}
+        </h2>
+        {% with results=run.results %}
+            <p>
+                <a href="{% url 'evaluation:evaluation' gold_set.public_id run.public_id %}">{{ run }}</a>
+                · {% blocktranslate with documents=results.documents deleted=results.documents_deleted pairs=results.overall.gold_pairs labellers=results.labellers %}Documents: {{ documents }} (deleted: {{ deleted }}) · Gold pairs: {{ pairs }} · Labellers: {{ labellers }}{% endblocktranslate %}
+            </p>
+        {% endwith %}
+        {% include "evaluation/_provenance.html" %}
+    {% endfor %}
+    <h2>{% translate "Figures" %}</h2>
+    {% include "evaluation/_definitions.html" %}
+    <div class="wide-table">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" rowspan="2">{% translate "Document language" %}</th>
+                    <th scope="col" rowspan="2">k</th>
+                    <th scope="colgroup" colspan="2">{% translate "Recall at k (micro)" %}</th>
+                    <th scope="colgroup" colspan="2">{% translate "Recall at k (macro)" %}</th>
+                    <th scope="colgroup" colspan="2">{% translate "Mean reciprocal rank at k" %}</th>
+                </tr>
+                <tr>
+                    {% for each in "123" %}
+                        <th scope="col">{% translate "First" %}</th>
+                        <th scope="col">{% translate "Second" %}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% translate "All" as all_languages %}
+                {% translate "Not set" as not_set %}
+                {% include "evaluation/_compared.html" with scope=all_languages rows=overall %}
+                {% include "evaluation/_compared.html" with rows=languages %}
+            </tbody>
+        </table>
+    </div>
+{% endblock content %}

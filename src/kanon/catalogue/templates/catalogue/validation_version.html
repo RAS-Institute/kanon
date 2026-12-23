@@ -1,0 +1,92 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {{ catalogue }} · {% translate "Catalogue validation" %} · Kanon
+{% endblock title %}
+{% block content %}
+    {% include "catalogue/_version_header.html" %}
+    <p>
+        <a href="{% url 'catalogue:validation' %}">{% translate "All versions" %}</a>
+    </p>
+    {% if next_url %}
+        <p>
+            <a class="primary"
+               href="{{ next_url }}"
+               accesskey="n"
+               autofocus>{% translate "Validate the next unvalidated record" %}</a>
+        </p>
+    {% else %}
+        <p>{% translate "No record of this version or its national layers is unvalidated." %}</p>
+    {% endif %}
+    <h2>{% translate "Versions and publication" %}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">{% translate "Version" %}</th>
+                <th scope="col">{% translate "State" %}</th>
+                <th scope="col">{% translate "Unvalidated" %}</th>
+                <th scope="col">{% translate "Accepted" %}</th>
+                <th scope="col">{% translate "Rejected" %}</th>
+                <th scope="col">{% translate "Publish or withdraw" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in version_rows %}
+                <tr>
+                    <th scope="row">{{ row.version }}</th>
+                    {% include "catalogue/_counts.html" %}
+                    <td>
+                        {% if row.publishable %}
+                            {% if forloop.first %}
+                                {% url 'catalogue:publish-catalogue' catalogue.framework catalogue.version as action %}
+                            {% else %}
+                                {% url 'catalogue:publish-layer' catalogue.framework catalogue.version row.version.member_state row.version.version as action %}
+                            {% endif %}
+                            {% include "catalogue/_publish.html" %}
+                        {% elif row.withdraw_form %}
+                            {% if forloop.first %}
+                                {% url 'catalogue:withdraw-catalogue' catalogue.framework catalogue.version as action %}
+                            {% else %}
+                                {% url 'catalogue:withdraw-layer' catalogue.framework catalogue.version row.version.member_state row.version.version as action %}
+                            {% endif %}
+                            {% include "catalogue/_withdraw.html" %}
+                        {% elif row.summary.rejected %}
+                            {% translate "Rejected records must be corrected in the files first." %}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h2>{% translate "Records" %}</h2>
+    <form method="get" class="filters">
+        {{ filter_form.as_div }}
+        <button type="submit">{% translate "Filter" %}</button>
+    </form>
+    {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Record" %}</th>
+                    <th scope="col">{% translate "Kind" %}</th>
+                    <th scope="col">{% translate "Member State" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                    <tr>
+                        <td>
+                            <a href="{{ row.url }}">{{ row.validation.record.key }}</a>
+                        </td>
+                        <td>{{ row.validation.record.record_type.label }}</td>
+                        <td>{{ row.member_state|default:"" }}</td>
+                        <td>{{ row.validation.state.label }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No record matches the filter." %}</p>
+    {% endif %}
+{% endblock content %}

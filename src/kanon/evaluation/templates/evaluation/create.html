@@ -1,0 +1,22 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Create a gold set" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:gold-sets' %}">{% translate "All gold sets" %}</a>
+    </p>
+    <h1>{% translate "Create a gold set" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            People read each chosen document once for each requirement of the catalogue version. Neither can be
+            changed after the set is created. Only documents that have been read into passages are offered.
+        {% endblocktranslate %}
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit">{% translate "Create the gold set" %}</button>
+    </form>
+{% endblock content %}

@@ -1,0 +1,48 @@
+key: nis2:art21-2-j
+locator:
+  article: '21'
+  paragraph: '2'
+  point: j
+title: Multi-factor authentication and secured communications
+text:
+  language: en
+  verbatim: the use of multi-factor authentication or continuous authentication solutions, secured
+    voice, video and text communications and secured emergency communication systems within the entity,
+    where appropriate
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(j)
+evidence_examples:
+- key: nis2:art21-2-j:ev-001
+  text:
+    language: en
+    verbatim: Logs showing MFA being used to access network and information systems.
+    source: enisa-tig-2025
+    source_locator: Section 11.7.1, page 146
+  guidance_section: 11.7 MULTI-FACTOR AUTHENTICATION
+  applicability: as_published
+- key: nis2:art21-2-j:ev-002
+  text:
+    language: en
+    verbatim: Configuration of authentication solutions implementing MFA.
+    source: enisa-tig-2025
+    source_locator: Section 11.7.1, page 146
+  guidance_section: 11.7 MULTI-FACTOR AUTHENTICATION
+  applicability: as_published
+- key: nis2:art21-2-j:ev-003
+  text:
+    language: en
+    verbatim: Documentation detailing the classification of assets and the associated requirement
+      for MFA protection.
+    source: enisa-tig-2025
+    source_locator: Section 11.7.2, page 146
+  guidance_section: 11.7 MULTI-FACTOR AUTHENTICATION
+  applicability: as_published
+- key: nis2:art21-2-j:ev-004
+  text:
+    language: en
+    verbatim: Risk assessment results justifying the need for MFA on certain network and information
+      systems.
+    source: enisa-tig-2025
+    source_locator: Section 11.7.2, page 146
+  guidance_section: 11.7 MULTI-FACTOR AUTHENTICATION
+  applicability: as_published

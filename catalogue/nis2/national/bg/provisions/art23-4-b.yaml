@@ -1,0 +1,19 @@
+requirement: nis2:art23-4-b
+member_state: BG
+provisions:
+- key: bg:zks:art23-5-2
+  locator: чл. 23, ал. 5, т. 2
+  relation: implements
+  text:
+    language: bg
+    verbatim: до 72 часа след установяването на значителния инцидент - уведомление за инцидент, в
+      което, когато е приложимо, се актуализира информацията по т. 1 и се посочва първоначална оценка
+      на значителния инцидент, включително неговата тежест и въздействие, както и, когато има такава,
+      техническа информация за инцидента
+    source: bg-zks
+    source_locator: чл. 23, ал. 5, т. 2
+  summary:
+    language: en
+    text: An incident notification within 72 hours, updating the early warning and giving a first
+      assessment.
+    origin: machine

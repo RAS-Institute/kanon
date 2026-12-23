@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-g
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-7
+  locator: чл. 22, ал. 2, т. 7
+  relation: implements
+  text:
+    language: bg
+    verbatim: основни киберхигиенни практики и обучение в областта на киберсигурността
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 7
+  summary:
+    language: en
+    text: Requires basic cyber hygiene practices and cybersecurity training.
+    origin: machine

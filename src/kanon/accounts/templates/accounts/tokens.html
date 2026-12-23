@@ -1,0 +1,75 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "API tokens" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "API tokens" %}</h1>
+    {% if issued_token %}
+        <section class="issued-token" aria-labelledby="issued-token-heading">
+            <h2 id="issued-token-heading">{% translate "Your new token" %}</h2>
+            <p>
+                {% translate "Copy it now. It is shown only once: Kanon keeps only a hash of it and cannot show it again." %}
+            </p>
+            <p>
+                <code>{{ issued_token }}</code>
+            </p>
+        </section>
+    {% endif %}
+    {% if tokens %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Name" %}</th>
+                    <th scope="col">{% translate "Scopes" %}</th>
+                    <th scope="col">{% translate "Organisation" %}</th>
+                    <th scope="col">{% translate "Created" %}</th>
+                    <th scope="col">{% translate "Last used" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for token in tokens %}
+                    <tr>
+                        <td>{{ token.name }}</td>
+                        <td>{{ token.scopes|join:", " }}</td>
+                        <td>
+                            {% if token.organisation %}
+                                {{ token.organisation.name }}
+                            {% else %}
+                                {% translate "Not bound" %}
+                            {% endif %}
+                        </td>
+                        <td>{{ token.created_at|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            {% if token.last_used_at %}
+                                {{ token.last_used_at|date:"Y-m-d H:i" }}
+                            {% else %}
+                                {% translate "Never" %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if token.revoked_at %}
+                                {% blocktranslate with date=token.revoked_at|date:"Y-m-d H:i" %}Revoked {{ date }}{% endblocktranslate %}
+                            {% else %}
+                                <form method="post"
+                                      action="{% url 'accounts:revoke-token' token.public_id %}">
+                                    {% csrf_token %}
+                                    <button type="submit">{% translate "Revoke" %}</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "You have no API tokens." %}</p>
+    {% endif %}
+    <h2>{% translate "Create a token" %}</h2>
+    <form method="post" action="{% url 'accounts:create-token' %}">
+        {% csrf_token %}
+        {{ token_form.as_div }}
+        <button type="submit">{% translate "Create token" %}</button>
+    </form>
+{% endblock content %}

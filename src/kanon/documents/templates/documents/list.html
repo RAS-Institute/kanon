@@ -1,0 +1,48 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Documents" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Documents" %}</h1>
+    {% if documents %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Title" %}</th>
+                    <th scope="col">{% translate "File" %}</th>
+                    <th scope="col">{% translate "Type" %}</th>
+                    <th scope="col">{% translate "Size" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Uploaded" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for document in documents %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'documents:detail' document.public_id %}">{{ document.title }}</a>
+                        </td>
+                        <td>{{ document.original_filename }}</td>
+                        <td>{{ document.get_media_type_display }}</td>
+                        <td>{{ document.size_bytes|filesizeformat }}</td>
+                        <td>{{ document.get_state_display }}</td>
+                        <td>{{ document.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No documents have been uploaded yet." %}</p>
+    {% endif %}
+    {% if can_upload %}
+        <h2>{% translate "Upload documents" %}</h2>
+        <form method="post"
+              action="{% url 'documents:upload' %}"
+              enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ upload_form.as_div }}
+            <button type="submit">{% translate "Upload" %}</button>
+        </form>
+    {% endif %}
+{% endblock content %}

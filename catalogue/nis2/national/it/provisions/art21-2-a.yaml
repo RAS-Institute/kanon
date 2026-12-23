@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-a
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-a
+  locator: art. 24, comma 2, lettera a)
+  relation: implements
+  text:
+    language: it
+    verbatim: politiche di analisi dei rischi e di sicurezza dei sistemi informativi e di rete
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera a)
+  summary:
+    language: en
+    text: Requires policies for risk analysis and the security of information systems.
+    origin: machine

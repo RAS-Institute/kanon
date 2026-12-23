@@ -1,0 +1,12 @@
+key: nis2:art23-4-c
+locator:
+  article: '23'
+  paragraph: '4'
+  point: c
+title: Intermediate report on request
+text:
+  language: en
+  verbatim: upon the request of a CSIRT or, where applicable, the competent authority, an intermediate
+    report on relevant status updates
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 23(4)(c)

@@ -1,0 +1,37 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Freeze gold set" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% blocktranslate with name=gold_set.name %}Freeze “{{ name }}”?{% endblocktranslate %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            After that nobody can add, change or remove a label or a mark. This cannot be undone. Evaluation
+            measures against frozen gold sets only.
+        {% endblocktranslate %}
+    </p>
+    <h2>{% translate "Labellers" %}</h2>
+    {% include "evaluation/_labellers.html" %}
+    {% if missing %}
+        <p role="alert">
+            {% blocktranslate trimmed %}
+                The gold set cannot be frozen yet: one person must have marked every document as read for every
+                requirement. The labeller who has read most has still to read:
+            {% endblocktranslate %}
+        </p>
+        <ul>
+            {% for pair in missing %}<li>{{ pair }}</li>{% endfor %}
+        </ul>
+    {% elif progress.pairs %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">{% translate "Freeze for good" %}</button>
+        </form>
+    {% else %}
+        <p role="alert">{% translate "This gold set has no document left, so it cannot be frozen." %}</p>
+    {% endif %}
+    <p>
+        <a href="{% url 'evaluation:gold-set' gold_set.public_id %}">{% translate "Back to the gold set" %}</a>
+    </p>
+{% endblock content %}

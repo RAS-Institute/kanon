@@ -1,0 +1,20 @@
+# Laid over deploy/docker-compose.yml by scripts/stack_test.sh: the same stack, with a small fake in
+# place of the embedding model. Only the image, the command and the files differ, so the fake runs
+# under the network, the user and the limits of the real container.
+services:
+  inference:
+    image: kanon:${KANON_VERSION}
+    command: !override ["python", "/fake/fake_inference.py"]
+    volumes: !override
+      # Relative to the first Compose file, deploy/docker-compose.yml.
+      - type: bind
+        source: ../tests/stack/fake_inference.py
+        target: /fake/fake_inference.py
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      test: !override
+        - CMD
+        - python
+        - -c
+        - import urllib.request as u; u.urlopen("http://127.0.0.1:8080/health", timeout=5)

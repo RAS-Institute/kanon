@@ -1,0 +1,21 @@
+requirement: nis2:art23-2
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-10
+  locator: art. 25, comma 10
+  relation: implements
+  text:
+    language: it
+    verbatim: I soggetti essenziali e i soggetti importanti, se ritenuto opportuno e qualora possibile,
+      sentito il CSIRT Italia, comunicano senza ingiustificato ritardo, ai destinatari dei loro servizi
+      che sono potenzialmente interessati da una minaccia informatica significativa, misure o azioni
+      correttive o di mitigazione che tali destinatari possono adottare in risposta a tale minaccia.
+      Inoltre, sentito il CSIRT Italia, se ritenuto opportuno, i soggetti essenziali e i soggetti
+      importanti comunicano ai medesimi destinatari anche la natura di tale minaccia informatica significativa.
+    source: it-nis-decree
+    source_locator: art. 25, comma 10
+  summary:
+    language: en
+    text: After consulting CSIRT Italia, entities tell potentially affected recipients which measures
+      they can take against a significant cyber threat, and the nature of the threat where appropriate.
+    origin: machine

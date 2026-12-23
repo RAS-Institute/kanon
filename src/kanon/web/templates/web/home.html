@@ -1,0 +1,18 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block content %}
+    <h1>Kanon</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            Kanon reads an organisation's own documents and shows, for each requirement of an EU
+            cybersecurity law and of the national law that implements it, which passages may serve
+            as evidence, which a person has confirmed, and what is still missing.
+        {% endblocktranslate %}
+    </p>
+    <p>
+        {% blocktranslate trimmed %}
+            Kanon does not decide whether an organisation meets the law. A person accepts or rejects
+            each proposed passage, and only what a person accepted counts.
+        {% endblocktranslate %}
+    </p>
+{% endblock content %}

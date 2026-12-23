@@ -1,0 +1,6 @@
+EXAMPLE GUIDANCE ON NETWORK RESILIENCE
+(Invented for the tests of Kanon. Not published guidance.)
+
+1. Asset inventory
+
+Examples of evidence: a register of systems with an owner named for each system.

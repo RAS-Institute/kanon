@@ -1,0 +1,47 @@
+key: nis2:art21-2-d
+locator:
+  article: '21'
+  paragraph: '2'
+  point: d
+title: Supply chain security
+text:
+  language: en
+  verbatim: supply chain security, including security-related aspects concerning the relationships
+    between each entity and its direct suppliers or service providers
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(d)
+evidence_examples:
+- key: nis2:art21-2-d:ev-001
+  text:
+    language: en
+    verbatim: Supply chain security policy in place and is in line with industry-recognised standards
+      and/or good practices.
+    source: enisa-tig-2025
+    source_locator: Section 5.1.1, page 67
+  guidance_section: 5.1 SUPPLY CHAIN SECURITY POLICY
+  applicability: as_published
+- key: nis2:art21-2-d:ev-002
+  text:
+    language: en
+    verbatim: Evidence (e.g. email, contract or announcements) of the communication of the role of
+      the entity to the direct suppliers and service providers, where possible.
+    source: enisa-tig-2025
+    source_locator: Section 5.1.1, page 67
+  guidance_section: 5.1 SUPPLY CHAIN SECURITY POLICY
+  applicability: as_published
+- key: nis2:art21-2-d:ev-003
+  text:
+    language: en
+    verbatim: Registry of direct suppliers and service providers.
+    source: enisa-tig-2025
+    source_locator: Section 5.2, page 75
+  guidance_section: 5.2 DIRECTORY OF SUPPLIERS AND SERVICE PROVIDERS
+  applicability: as_published
+- key: nis2:art21-2-d:ev-004
+  text:
+    language: en
+    verbatim: Evidence of registry updates following direct supplier and service provider changes.
+    source: enisa-tig-2025
+    source_locator: Section 5.2, page 75
+  guidance_section: 5.2 DIRECTORY OF SUPPLIERS AND SERVICE PROVIDERS
+  applicability: as_published

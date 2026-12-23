@@ -1,0 +1,46 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {{ document.title }} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{{ document.title }}</h1>
+    <dl>
+        <dt>{% translate "File" %}</dt>
+        <dd>
+            {{ document.original_filename }}
+        </dd>
+        <dt>{% translate "Type" %}</dt>
+        <dd>
+            {{ document.get_media_type_display }}
+        </dd>
+        <dt>{% translate "Size" %}</dt>
+        <dd>
+            {{ document.size_bytes|filesizeformat }}
+        </dd>
+        <dt>{% translate "Language" %}</dt>
+        <dd>
+            {{ document.language|default:_("Not given") }}
+        </dd>
+        <dt>{% translate "SHA-256" %}</dt>
+        <dd>
+            <code>{{ document.sha256 }}</code>
+        </dd>
+        <dt>{% translate "Uploaded" %}</dt>
+        <dd>
+            {{ document.created_at|date:"Y-m-d H:i" }}
+        </dd>
+    </dl>
+    <p>
+        <a href="{% url 'documents:download' document.public_id %}">{% translate "Download the file" %}</a>
+    </p>
+    {% if can_upload %}
+        <p>
+            <a href="{% url 'documents:delete' document.public_id %}">{% translate "Delete this document" %}</a>
+        </p>
+    {% endif %}
+    <p>
+        <a href="{% url 'documents:list' %}">{% translate "All documents" %}</a>
+    </p>
+    {% include "documents/_ingestion.html" %}
+{% endblock content %}

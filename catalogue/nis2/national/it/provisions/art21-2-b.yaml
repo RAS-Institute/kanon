@@ -1,0 +1,17 @@
+requirement: nis2:art21-2-b
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-b
+  locator: art. 24, comma 2, lettera b)
+  relation: implements
+  text:
+    language: it
+    verbatim: gestione degli incidenti, ivi incluse le procedure e gli strumenti per eseguire le notifiche
+      di cui agli articoli 25 e 26
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera b)
+  summary:
+    language: en
+    text: Requires incident handling, including the procedures and tools for making the notifications
+      of Articles 25 and 26.
+    origin: machine

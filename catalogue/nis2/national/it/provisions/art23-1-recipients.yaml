@@ -1,0 +1,19 @@
+requirement: nis2:art23-1-recipients
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-9
+  locator: art. 25, comma 9
+  relation: implements
+  text:
+    language: it
+    verbatim: Sentito il CSIRT Italia, se ritenuto opportuno e qualora possibile, i soggetti essenziali
+      e i soggetti importanti comunicano, senza ingiustificato ritardo, ai destinatari dei loro servizi
+      gli incidenti significativi che possono ripercuotersi negativamente sulla fornitura di tali
+      servizi.
+    source: it-nis-decree
+    source_locator: art. 25, comma 9
+  summary:
+    language: en
+    text: After consulting CSIRT Italia, entities tell the recipients of their services of significant
+      incidents that may affect those services.
+    origin: machine

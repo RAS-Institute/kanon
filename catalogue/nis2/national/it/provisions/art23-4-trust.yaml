@@ -1,0 +1,19 @@
+requirement: nis2:art23-4-trust
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art25-6
+  locator: art. 25, comma 6
+  relation: implements
+  text:
+    language: it
+    verbatim: In deroga a quanto previsto dal comma 5, lettera b), un prestatore di servizi fiduciari,
+      in relazione a incidenti significativi che abbiano un impatto sulla fornitura dei suoi servizi
+      fiduciari, provvede alla notifica di cui alla medesima lettera, senza indebito ritardo e comunque
+      entro 24 ore da quando sono venuti a conoscenza dell'incidente significativo.
+    source: it-nis-decree
+    source_locator: art. 25, comma 6
+  summary:
+    language: en
+    text: Trust service providers make the incident notification within 24 hours when their trust
+      services are affected.
+    origin: machine

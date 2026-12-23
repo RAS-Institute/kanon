@@ -1,0 +1,12 @@
+framework: nis2
+title: 'NIS2 Directive: cybersecurity risk-management measures and reporting obligations'
+version: '0.1'
+base_act: CELEX 32022L2555
+applicability_note: 'Prototype content, extracted by a machine and not validated by a person. The
+  evidence examples are a selection from ENISA''s guidance: at most two short examples from the start
+  of the lists in each section, or in each numbered point where a requirement has a single section.
+  They were published for the entity types of Commission Implementing Regulation (EU) 2024/2690: DNS
+  service providers, TLD name registries, cloud computing, data centre and content delivery network
+  providers, managed service and managed security service providers, online marketplaces, online search
+  engines, social networking platforms and trust service providers. For other entities they are indicative.
+  The guidance was written for Article 21; no examples are given for Article 23.'

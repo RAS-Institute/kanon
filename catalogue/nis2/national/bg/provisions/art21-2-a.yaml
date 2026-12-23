@@ -1,0 +1,15 @@
+requirement: nis2:art21-2-a
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-1
+  locator: чл. 22, ал. 2, т. 1
+  relation: implements
+  text:
+    language: bg
+    verbatim: политики за анализ на риска и сигурност на информационните системи
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 1
+  summary:
+    language: en
+    text: Requires policies for risk analysis and the security of information systems.
+    origin: machine

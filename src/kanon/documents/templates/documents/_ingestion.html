@@ -1,0 +1,46 @@
+{% load i18n passages %}
+<section id="ingestion"
+         aria-live="polite"
+         {% if document.in_progress %}hx-get="{% url 'documents:ingestion' document.public_id %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+    <p>
+        {% translate "State" %}: <strong>{{ document.get_state_display }}</strong>
+    </p>
+    {% if document.in_progress %}
+        {% if can_retry %}
+            <p role="alert">
+                {% translate "Reading the document stopped before it finished, because the process reading it ended. Read it again." %}
+            </p>
+        {% else %}
+            <p>{% translate "Kanon is reading the document. This page updates when it has finished." %}</p>
+        {% endif %}
+    {% elif document.has_failed %}
+        <p role="alert">{{ document.failure_reason }}</p>
+    {% else %}
+        {% if document.latest_reading_failed %}
+            <p role="alert">
+                {% translate "Reading the document again failed, so it keeps the passages of its last successful reading." %}
+                {{ document.failure_reason }}
+            </p>
+        {% endif %}
+        <h2>{% translate "Passages" %}</h2>
+        <p>
+            {% blocktranslate with filename=document.original_filename count counter=passages|length %}{{ counter }} passage from {{ filename }}, in reading order.{% plural %}{{ counter }} passages from {{ filename }}, in reading order.{% endblocktranslate %}
+        </p>
+        <ol class="passages">
+            {% for passage in passages %}
+                <li id="passage-{{ passage.ordinal }}">
+                    <p class="locator">{{ passage|passage_locator }}</p>
+                    <blockquote>
+                        {{ passage.text|linebreaksbr }}
+                    </blockquote>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    {% if can_retry %}
+        <form method="post" action="{% url 'documents:retry' document.public_id %}">
+            {% csrf_token %}
+            <button type="submit">{% translate "Read the document again" %}</button>
+        </form>
+    {% endif %}
+</section>

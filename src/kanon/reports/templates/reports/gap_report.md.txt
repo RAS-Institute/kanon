@@ -1,0 +1,90 @@
+{% load gap_report i18n relations tz %}{% with provenance=report.provenance %}# {% translate "Gap report" %}: {{ report.run.name|markdown }}
+
+## {% translate "Provenance" %}
+
+- **{% translate "Organisation" %}:** {{ report.organisation.name|markdown }}
+- **{% translate "Assessment run" %}:** {{ report.run.name|markdown }} ({{ report.run.id|markdown }})
+- **{% translate "Generated" %}:** {{ provenance.generated_at|utc|date:"Y-m-d H:i:s"|markdown }} UTC
+- **{% translate "Kanon version" %}:** {{ provenance.kanon_version|markdown }}
+- **{% translate "Embedding model" %}:** {{ provenance.embedding_model.name|markdown }} ({% translate "embedding space" %} {{ provenance.embedding_model.space_fingerprint|markdown }})
+- **{% translate "Rerank model" %}:** {% if provenance.reranking_model %}{{ provenance.reranking_model.name|markdown }}{% if provenance.reranking_model.name_source == "declared_by_operator" %} ({% translate "name declared by the operator, not confirmed by the provider" %}){% endif %}{% else %}{% translate "None" %}{% endif %}
+- **{% translate "Chunker version" %}:** {{ provenance.chunker_version|markdown }}
+- **{% translate "Run parameters" %}:** {% for name, value in provenance.run_parameters.items %}{{ name|markdown }} = {{ value|markdown }}{% if not forloop.last %}; {% endif %}{% endfor %}
+- **{% translate "Floor score" %}:** {% if provenance.floor_score is None %}{% translate "None" %}{% else %}{{ provenance.floor_score|markdown }} ({% translate "passages less similar were not proposed" %}){% endif %}
+
+| {% translate "Catalogue and national layers" %} | {% translate "Version" %} | {% translate "Bundle hash (SHA-256)" %} | {% translate "Records accepted by a validator" %} | {% translate "Rejected" %} | {% translate "Unvalidated" %} |
+|---|---|---|---|---|---|
+| {{ provenance.catalogue.framework|markdown }} | {{ provenance.catalogue.version|markdown }} | {{ provenance.catalogue.bundle_hash|markdown }} | {{ provenance.catalogue.validation.accepted|markdown }} | {{ provenance.catalogue.validation.rejected|markdown }} | {{ provenance.catalogue.validation.unvalidated|markdown }} |
+{% for layer in provenance.national_layers %}| {% translate "National layer" %} {{ layer.member_state|markdown }} | {{ layer.version|markdown }} | {{ layer.bundle_hash|markdown }} | {{ layer.validation.accepted|markdown }} | {{ layer.validation.rejected|markdown }} | {{ layer.validation.unvalidated|markdown }} |
+{% endfor %}
+{% if provenance.catalogue.withdrawn %}- **{% translate "Withdrawn when the report was generated" %}:** {{ provenance.catalogue.framework|markdown }} {{ provenance.catalogue.version|markdown }}
+{% endif %}{% for layer in provenance.national_layers %}{% if layer.withdrawn %}- **{% translate "Withdrawn when the report was generated" %}:** {% translate "National layer" %} {{ layer.member_state|markdown }} {{ layer.version|markdown }}
+{% endif %}{% endfor %}
+| {% translate "Document" %} | {% translate "File name" %} | {% translate "SHA-256" %} |
+|---|---|---|
+{% for document in report.documents %}| {{ document.title|markdown }} | {{ document.original_filename|markdown }} | {{ document.sha256|markdown }} |
+{% endfor %}
+{% translate "Documents this run read that had been deleted when the report was generated" %}: {{ report.deleted_documents|markdown }}
+
+## {% translate "Disclaimer" %}
+
+{{ report.disclaimer|markdown }}
+
+## {% translate "Summary" %}
+
+| {% translate "Requirement" %} | {% translate "Coverage status" %} |{% for layer in provenance.national_layers %} {% translate "National provisions" %}, {{ layer.member_state|markdown }} |{% endfor %}
+|---|---|{% for layer in provenance.national_layers %}---|{% endfor %}
+{% for requirement in report.requirements %}| {{ requirement.key|markdown }} {{ requirement.title|markdown }} | {{ requirement.status|status_label|markdown }} |{% for national in requirement.national %} {% for provision in national.provisions %}{% if provision.locator %}{{ provision.locator|markdown }}: {% endif %}{{ provision.relation|relation_label|markdown }} ({{ provision.validation_state.label|markdown }}){% if not forloop.last %}; {% endif %}{% empty %}{% translate "No provision recorded" %}{% endfor %} |{% endfor %}
+{% endfor %}
+{% translate "The status describes the review of the documents in this run; it is not a finding about the organisation." %}
+
+{% for status in statuses %}- **{{ status.label|markdown }}:** {{ status.definition|markdown }}
+{% endfor %}{% for requirement in report.requirements %}
+## {{ requirement.key|markdown }}: {{ requirement.title|markdown }}
+
+{{ requirement.text|markdown_quote }}
+
+- **{% translate "Source" %}:** {{ requirement.source.identifier|markdown }}, {{ requirement.source.locator|markdown }}, {{ requirement.source.url|markdown_link }}
+- **{% translate "Validation state" %}:** {{ requirement.validation_state.label|markdown }}
+- **{% translate "Coverage status" %}:** {{ requirement.status|status_label|markdown }}
+- **{% translate "Proposals rejected" %}:** {{ requirement.rejected_proposals|markdown }}
+- **{% translate "Proposals awaiting review" %}:** {{ requirement.undecided_proposals|markdown }}
+
+### {% translate "Accepted evidence" %}
+{% for evidence in requirement.accepted_evidence %}
+#### {{ evidence.document_title|markdown }}{% with place=evidence.locator|passage_place %}{% if place %} · {{ place|markdown }}{% endif %}{% endwith %}
+
+{{ evidence.passage_text|markdown_quote }}
+
+- **{% translate "Document SHA-256" %}:** {{ evidence.document_sha256|markdown }}
+- **{% translate "Accepted by" %}:** {{ evidence.reviewer|markdown }}, {{ evidence.decided_at|utc|date:"Y-m-d H:i:s"|markdown }} UTC
+{% if evidence.note %}- **{% translate "Reviewer's note" %}:** {{ evidence.note|markdown }}
+{% endif %}- **{% translate "Evidence examples covered" %}:** {% for example in evidence.evidence_examples %}{{ example.key|markdown }}: {{ example.text|markdown }} ({{ example.source.identifier|markdown }}, {{ example.source.locator|markdown }}, {{ example.source.url|markdown_link }}; {% translate "validation state" %}: {{ example.validation_state.label|markdown }}){% if not forloop.last %}; {% endif %}{% empty %}{% translate "None named: evidence for the requirement in general" %}{% endfor %}
+{% empty %}
+{% translate "None accepted" %}
+{% endfor %}
+### {% translate "Evidence examples without accepted evidence" %}
+{% for example in requirement.uncovered_evidence_examples %}
+#### {{ example.key|markdown }}
+
+{{ example.text|markdown_quote }}
+
+- **{% translate "Source" %}:** {{ example.source.identifier|markdown }}, {{ example.source.locator|markdown }}, {{ example.source.url|markdown_link }}
+- **{% translate "Validation state" %}:** {{ example.validation_state.label|markdown }}
+{% empty %}
+{% translate "None" %}
+{% endfor %}{% for national in requirement.national %}
+### {% translate "National provisions" %}, {{ national.member_state|markdown }}
+{% for provision in national.provisions %}
+#### {% if provision.locator %}{{ provision.locator|markdown }}{% else %}{% translate "No implementing provision was found." %}{% endif %}
+
+{% if provision.text %}{{ provision.text|markdown_quote }}
+
+{% endif %}- **{% translate "Relation" %}:** {{ provision.relation|relation_label|markdown }}
+- **{% translate "Validation state" %}:** {{ provision.validation_state.label|markdown }}
+{% if provision.source %}- **{% translate "Source" %}:** {{ provision.source.identifier|markdown }}, {{ provision.source.locator|markdown }}, {{ provision.source.url|markdown_link }}
+{% endif %}{% if provision.note %}- **{% translate "Note" %}:** {{ provision.note|markdown }}
+{% endif %}{% if provision.summary %}- **{% if provision.summary.origin == "machine" %}{% translate "Summary, machine-written, not legal text" %}{% else %}{% translate "Summary, written by a person, not legal text" %}{% endif %}:** {{ provision.summary.text|markdown }}
+{% endif %}{% empty %}
+{% translate "No provision recorded" %}
+{% endfor %}{% endfor %}{% endfor %}{% endwith %}

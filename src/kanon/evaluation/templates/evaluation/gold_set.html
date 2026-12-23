@@ -1,0 +1,141 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {{ gold_set.name }} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'evaluation:gold-sets' %}">{% translate "All gold sets" %}</a>
+    </p>
+    <h1>{{ gold_set.name }}</h1>
+    <p>
+        {% translate "Catalogue version:" %} {{ gold_set.catalogue_version }} · {% translate "State:" %} <strong>{{ gold_set.get_state_display }}</strong>
+    </p>
+    {% if gold_set.imported_by %}
+        <p>
+            {% blocktranslate with person=gold_set.imported_by.shown_name %}The labels of this gold set were imported from a file by {{ person }}.{% endblocktranslate %}
+        </p>
+    {% endif %}
+    {% if deleted_documents %}
+        <p role="alert">
+            {% blocktranslate trimmed count counter=deleted_documents %}
+                {{ counter }} document of this gold set was deleted since it was created, and its labels with it.
+            {% plural %}
+                {{ counter }} documents of this gold set were deleted since it was created, and their labels with them.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    {% if next_url %}
+        <p>
+            <a href="{{ next_url }}">{% translate "Label the next document you have not read" %}</a>
+        </p>
+    {% endif %}
+    {% if can_label and not gold_set.is_frozen %}
+        <p>
+            <a href="{% url 'evaluation:freeze' gold_set.public_id %}">{% translate "Freeze this gold set" %}</a>
+        </p>
+    {% endif %}
+    {% if can_export and gold_set.is_frozen %}
+        <p>
+            <a href="{% url 'evaluation:export' gold_set.public_id %}">{% translate "Export as JSON" %}</a>
+        </p>
+    {% endif %}
+    {% if gold_set.is_frozen %}
+        <p>
+            <a href="{% url 'evaluation:evaluations' gold_set.public_id %}">{% translate "Evaluations against this gold set" %}</a>
+        </p>
+    {% endif %}
+    <h2>{% translate "Labellers" %}</h2>
+    {% include "evaluation/_labellers.html" %}
+    <p class="help">{% translate "An export names the labellers only by these numbers." %}</p>
+    <h2>{% translate "Progress" %}</h2>
+    <div class="wide-table">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Requirement" %}</th>
+                    {% for each in progress.documents %}<th scope="col">{{ each.document.title }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for requirement, cells in progress.rows %}
+                    <tr>
+                        <th scope="row">
+                            <code>{{ requirement.key }}</code> {{ requirement.title }}
+                        </th>
+                        {% for cell in cells %}
+                            <td>
+                                {% if can_label %}
+                                    <a href="{% url 'evaluation:label' gold_set.public_id requirement.key cell.pair.document.document.public_id %}"
+                                       aria-label="{{ cell.pair }}: {% if cell.read_by_viewer %}{% translate 'read by you' %}{% else %}{% translate 'not read by you' %}{% endif %}">
+                                        {% if cell.read_by_viewer %}
+                                            {% translate "Read" %}
+                                        {% else %}
+                                            {% translate "Not read" %}
+                                        {% endif %}
+                                    </a>
+                                {% endif %}
+                                <span class="help">{% blocktranslate with readers=cell.readers %}Readers: {{ readers }}{% endblocktranslate %}</span>
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if gold_set.is_frozen %}
+        <h2>{% translate "Agreement" %}</h2>
+        <p>
+            {% blocktranslate trimmed %}
+                Only documents both labellers have marked as read for the requirement count. “Both marked” is the
+                share of the passages either of them marked that both marked. Cohen's kappa also counts the
+                passages neither marked: 1 is full agreement, and 0 is what chance alone would give.
+            {% endblocktranslate %}
+        </p>
+        {% for agreement in agreements %}
+            <table>
+                <caption>
+                    {% blocktranslate with first=agreement.first second=agreement.second %}{{ first }} and {{ second }}{% endblocktranslate %}
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{% translate "Requirement" %}</th>
+                        <th scope="col">{% translate "Both marked" %}</th>
+                        <th scope="col">{% translate "Cohen's kappa" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for requirement, each in agreement.requirements %}
+                        <tr>
+                            <th scope="row">
+                                <code>{{ requirement.key }}</code>
+                            </th>
+                            <td>
+                                {% if each.share is None %}
+                                    {% translate "Neither marked a passage" %}
+                                {% else %}
+                                    {{ each.share|floatformat:2 }} ({% blocktranslate with both=each.both either=each.either %}{{ both }} of {{ either }}{% endblocktranslate %})
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if each.kappa is None %}
+                                    {% translate "Not defined" %}
+                                {% else %}
+                                    {{ each.kappa|floatformat:2 }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% empty %}
+            {% if progress.labellers %}
+                <p>{% translate "Only one person labelled this set, so there is no agreement to report." %}</p>
+            {% else %}
+                <p>
+                    {% translate "The labels went with the deleted documents, so there is no agreement to report." %}
+                </p>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endblock content %}

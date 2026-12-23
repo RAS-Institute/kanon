@@ -1,0 +1,39 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Assessment runs" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Assessment runs" %}</h1>
+    {% if can_start %}
+        <p>
+            <a href="{% url 'matching:start' %}">{% translate "Start an assessment run" %}</a>
+        </p>
+    {% endif %}
+    {% if runs %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Name" %}</th>
+                    <th scope="col">{% translate "Catalogue version" %}</th>
+                    <th scope="col">{% translate "State" %}</th>
+                    <th scope="col">{% translate "Started" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for run in runs %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'matching:run' run.public_id %}">{{ run.name }}</a>
+                        </td>
+                        <td>{{ run.catalogue_version }}</td>
+                        <td>{{ run.get_state_display }}</td>
+                        <td>{{ run.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No assessment run has been started yet." %}</p>
+    {% endif %}
+{% endblock content %}

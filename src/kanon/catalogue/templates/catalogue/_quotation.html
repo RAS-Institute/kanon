@@ -1,0 +1,6 @@
+{% load i18n %}
+{% if heading %}<h3>{{ heading }}</h3>{% endif %}
+<blockquote lang="{{ quoted.language }}">
+    {{ quoted.text }}
+</blockquote>
+<p class="citation">{{ quoted.source.title }}, {{ quoted.source_locator }}</p>

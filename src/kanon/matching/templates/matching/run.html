@@ -1,0 +1,137 @@
+{% extends "web/base.html" %}
+{% load i18n passages relations %}
+{% block title %}
+    {{ run.name }} · Kanon
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'matching:runs' %}">{% translate "All assessment runs" %}</a>
+    </p>
+    <h1>{{ run.name }}</h1>
+    <dl>
+        <dt>{% translate "Catalogue version" %}</dt>
+        <dd>
+            {{ run.catalogue_version }}
+        </dd>
+        <dt>{% translate "National layers" %}</dt>
+        <dd>
+            {% for layer in layers %}
+                {{ layer }}
+                {% if not forloop.last %}·{% endif %}
+            {% empty %}
+                {% translate "None chosen" %}
+            {% endfor %}
+        </dd>
+        <dt>{% translate "Embedding model" %}</dt>
+        <dd>
+            {{ run.space.model_name }}
+        </dd>
+        <dt>{% translate "Rerank model" %}</dt>
+        <dd>
+            {% if run.rerank_model_name %}
+                {{ run.rerank_model_name }}
+                {% if run.rerank_model_name_source == "declared_by_operator" %}
+                    ({% translate "name declared by the operator, not confirmed by the provider" %})
+                {% endif %}
+            {% else %}
+                {% translate "None" %}
+            {% endif %}
+        </dd>
+        <dt>{% translate "State" %}</dt>
+        <dd>
+            {{ run.get_state_display }}
+        </dd>
+    </dl>
+    {% if run.catalogue_version.state == "withdrawn" %}
+        <p class="notice">
+            {% blocktranslate trimmed with version=run.catalogue_version %}
+                Withdrawn: catalogue version {{ version }}. This run still reads it; a new run cannot.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+    {% for layer in layers %}
+        {% if layer.state == "withdrawn" %}
+            <p class="notice">
+                {% blocktranslate trimmed %}
+                    Withdrawn: national layer {{ layer }}. This run still reads it; a new run cannot.
+                {% endblocktranslate %}
+            </p>
+        {% endif %}
+    {% endfor %}
+    {% if run.failure_reason %}<p role="alert">{{ run.failure_reason }}</p>{% endif %}
+    {% if overview %}
+        <p>
+            <a href="{% url 'reports:run' run.public_id %}">{% translate "Gap reports of this run" %}</a>
+        </p>
+        <h2>{% translate "Requirements" %}</h2>
+        <p>
+            {% blocktranslate trimmed %}
+                Each requirement in catalogue order, with its coverage status and the passages a reviewer accepted
+                as evidence for it. Only a proposal a reviewer accepted counts as evidence. The status describes
+                the review of the documents in this run; it is not a finding about the organisation.
+            {% endblocktranslate %}
+        </p>
+        <dl class="help">
+            {% for status in statuses %}
+                <dt>{{ status.label }}</dt>
+                <dd>
+                    {{ status.definition }}
+                </dd>
+            {% endfor %}
+        </dl>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Requirement" %}</th>
+                    <th scope="col">{% translate "Coverage status" %}</th>
+                    <th scope="col">{% translate "Accepted evidence" %}</th>
+                    <th scope="col">{% translate "Decided of proposed" %}</th>
+                    {% for layer in overview.layers %}
+                        <th scope="col">
+                            {% blocktranslate with member_state=layer.member_state %}National provisions, {{ member_state }}{% endblocktranslate %}
+                        </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in overview.rows %}
+                    {% with entry=row.coverage %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'matching:requirement' run.public_id entry.requirement.key %}"><code>{{ entry.requirement.key }}</code> {{ entry.requirement.title }}</a>
+                            </td>
+                            <td>
+                                {% include "matching/_coverage_status.html" with status=entry.coverage.status wording=entry.status_wording %}
+                            </td>
+                            <td>
+                                {% for proposal in entry.accepted %}
+                                    <blockquote class="accepted-passage">
+                                        {{ proposal.passage.text|linebreaksbr }}
+                                    </blockquote>
+                                    <p class="locator">
+                                        <a href="{% url 'documents:detail' proposal.passage.document.public_id %}">{{ proposal.passage.document.title }}</a> · {{ proposal.passage|passage_locator }}
+                                    </p>
+                                {% empty %}
+                                    {% translate "None accepted" %}
+                                {% endfor %}
+                            </td>
+                            <td>{{ entry.decided }} / {{ entry.proposed }}</td>
+                            {% for provisions in row.national %}
+                                <td>
+                                    {% for validation in provisions %}
+                                        <p>
+                                            {% if validation.record.locator %}{{ validation.record.locator }} ·{% endif %}
+                                            {% translate "Relation:" %} {{ validation.record.relation|relation_label }} · {% translate "Validation state:" %} {{ validation.state.label }}
+                                        </p>
+                                    {% empty %}
+                                        {% translate "No provision recorded" %}
+                                    {% endfor %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                    {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock content %}

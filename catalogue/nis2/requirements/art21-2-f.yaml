@@ -1,0 +1,50 @@
+key: nis2:art21-2-f
+locator:
+  article: '21'
+  paragraph: '2'
+  point: f
+title: Assessing the effectiveness of risk-management measures
+text:
+  language: en
+  verbatim: policies and procedures to assess the effectiveness of cybersecurity risk-management measures
+  source: eurlex-02022l2555-20221227
+  source_locator: Article 21(2)(f)
+evidence_examples:
+- key: nis2:art21-2-f:ev-001
+  text:
+    language: en
+    verbatim: Evidence that management has received reporting on the effective implementation of the
+      measures.
+    source: enisa-tig-2025
+    source_locator: Section 7.2, page 110
+  guidance_section: 7. POLICIES AND PROCEDURES TO ASSESS THE EFFECTIVENESS OF CYBERSECURITY RISK-MANAGEMENT
+    MEASURES
+  applicability: as_published
+- key: nis2:art21-2-f:ev-002
+  text:
+    language: en
+    verbatim: Evidence that monitoring and measurement results are reported to the management bodies
+      (Annex to the regulation, point 2.3.3 concerning compliance monitoring).
+    source: enisa-tig-2025
+    source_locator: Section 7.2, page 110
+  guidance_section: 7. POLICIES AND PROCEDURES TO ASSESS THE EFFECTIVENESS OF CYBERSECURITY RISK-MANAGEMENT
+    MEASURES
+  applicability: as_published
+- key: nis2:art21-2-f:ev-003
+  text:
+    language: en
+    verbatim: Logs or records from previous policy reviews.
+    source: enisa-tig-2025
+    source_locator: Section 7.3, page 110
+  guidance_section: 7. POLICIES AND PROCEDURES TO ASSESS THE EFFECTIVENESS OF CYBERSECURITY RISK-MANAGEMENT
+    MEASURES
+  applicability: as_published
+- key: nis2:art21-2-f:ev-004
+  text:
+    language: en
+    verbatim: Plans or schedules for future effectiveness assessment reviews.
+    source: enisa-tig-2025
+    source_locator: Section 7.3, page 110
+  guidance_section: 7. POLICIES AND PROCEDURES TO ASSESS THE EFFECTIVENESS OF CYBERSECURITY RISK-MANAGEMENT
+    MEASURES
+  applicability: as_published

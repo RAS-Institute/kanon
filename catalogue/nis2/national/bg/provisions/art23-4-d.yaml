@@ -1,0 +1,19 @@
+requirement: nis2:art23-4-d
+member_state: BG
+provisions:
+- key: bg:zks:art23-5-4
+  locator: чл. 23, ал. 5, т. 4
+  relation: implements
+  text:
+    language: bg
+    verbatim: 'окончателен доклад не по-късно от един месец след подаването на уведомлението за инцидента
+      по т. 2, включващ: а) подробно описание на инцидента, включително неговите обхват и въздействие;
+      б) вида на заплахата или причината, която вероятно е породила инцидента; в) приложените и текущите
+      мерки за ограничаване на инцидента; г) когато е приложимо, трансграничното въздействие на инцидента'
+    source: bg-zks
+    source_locator: чл. 23, ал. 5, т. 4
+  summary:
+    language: en
+    text: A final report within one month of the incident notification, with a description, the cause,
+      the measures taken and any cross-border impact.
+    origin: machine

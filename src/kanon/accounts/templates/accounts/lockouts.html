@@ -1,0 +1,49 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Locked logins" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Locked logins" %}</h1>
+    <p>
+        {% blocktranslate trimmed %}
+            After {{ limit }} failed logins, Kanon refuses to check a password for the account named,
+            or from the network address they came from, until {{ minutes }} minutes after the last
+            one. A name listed here need not be an account's. Lifting a lockout is recorded in the
+            audit log.
+        {% endblocktranslate %}
+    </p>
+    {% if lockouts %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">{% translate "Locked" %}</th>
+                    <th scope="col">{% translate "Name or address" %}</th>
+                    <th scope="col">{% translate "Failed logins" %}</th>
+                    <th scope="col">{% translate "Ends by" %}</th>
+                    <th scope="col">{% translate "Action" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lockout in lockouts %}
+                    <tr>
+                        <td>{{ lockout.kind.label }}</td>
+                        <td>{{ lockout.value }}</td>
+                        <td>{{ lockout.failures }}</td>
+                        <td>{{ lockout.ends_by|date:"Y-m-d H:i" }} UTC</td>
+                        <td>
+                            <form method="post" action="{% url 'accounts:lift-lockout' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="kind" value="{{ lockout.kind.value }}">
+                                <input type="hidden" name="value" value="{{ lockout.value }}">
+                                <button type="submit">{% translate "Lift" %}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% translate "No login is locked." %}</p>
+    {% endif %}
+{% endblock content %}

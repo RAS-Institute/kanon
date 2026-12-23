@@ -1,0 +1,212 @@
+{% load i18n passages %}
+<div id="review" class="review">
+    {% if show_messages %}
+        {% include "web/_messages.html" %}
+    {% endif %}
+    {% if refresh_checklist %}
+        {% include "matching/_evidence_checklist.html" with oob=True %}
+    {% endif %}
+    <section aria-labelledby="proposals-heading">
+        <h2 id="proposals-heading">{% translate "Proposals" %}</h2>
+        {% if reviews %}
+            <ol class="proposals">
+                {% for review in shown %}
+                    {% url 'matching:requirement' run.public_id requirement.key as page %}
+                    {% url 'matching:review' run.public_id requirement.key as fragment %}
+                    <li {% if review.proposal.pk == chosen.proposal.pk %}class="chosen" aria-current="true"{% endif %}>
+                        <a href="{{ page }}?proposal={{ review.proposal.pk }}{{ list_query }}"
+                           hx-get="{{ fragment }}?proposal={{ review.proposal.pk }}{{ list_query }}"
+                           hx-target="#review"
+                           hx-swap="outerHTML"
+                           hx-push-url="{{ page }}?proposal={{ review.proposal.pk }}{{ list_query }}">{{ review.proposal.passage.document.title }} · {{ review.proposal.passage|passage_locator }}</a>
+                        <br>
+                        <strong>
+                            {% if review.verdict %}
+                                {{ review.verdict.label }}
+                            {% else %}
+                                {% translate "Undecided" %}
+                            {% endif %}
+                        </strong>
+                        ·
+                        {% if review.proposal.origin == "manual" %}
+                            {% translate "Added by a person" %}
+                        {% else %}
+                            {% blocktranslate with rank=review.proposal.rank similarity=review.proposal.similarity|floatformat:3 %}Rank {{ rank }}, similarity {{ similarity }}{% endblocktranslate %}
+                            {% if review.proposal.rerank_score is not None %}
+                                {% blocktranslate with score=review.proposal.rerank_score|floatformat:3 %}, rerank score {{ score }}{% endblocktranslate %}
+                            {% endif %}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ol>
+            {% if hidden %}
+                {% url 'matching:requirement' run.public_id requirement.key as page %}
+                {% url 'matching:review' run.public_id requirement.key as fragment %}
+                <p>
+                    <a href="{{ page }}?proposal={{ chosen.proposal.pk }}&amp;all=1"
+                       hx-get="{{ fragment }}?proposal={{ chosen.proposal.pk }}&amp;all=1"
+                       hx-target="#review"
+                       hx-swap="outerHTML"
+                       hx-push-url="{{ page }}?proposal={{ chosen.proposal.pk }}&amp;all=1">
+                        {% blocktranslate count counter=hidden %}Show {{ counter }} more proposal{% plural %}Show {{ counter }} more proposals{% endblocktranslate %}
+                    </a>
+                </p>
+            {% endif %}
+            {% if can_decide and undecided %}
+                <form method="post"
+                      action="{% url 'matching:reject-remaining' run.public_id requirement.key %}"
+                      hx-post="{% url 'matching:reject-remaining' run.public_id requirement.key %}"
+                      hx-target="#review"
+                      hx-swap="outerHTML">
+                    {% csrf_token %}
+                    {% if show_all %}<input type="hidden" name="all" value="1">{% endif %}
+                    {{ reject_form.shown }}
+                    <details>
+                        <summary>
+                            {% blocktranslate count counter=undecided %}Reject the {{ counter }} undecided proposal…{% plural %}Reject the {{ counter }} undecided proposals…{% endblocktranslate %}
+                        </summary>
+                        {{ reject_form.confirm }}
+                        <label for="{{ reject_form.confirm.id_for_label }}">{{ reject_form.confirm.label }}</label>
+                        <div>
+                            <label for="{{ reject_form.note.id_for_label }}">{{ reject_form.note.label }}</label>
+                            {{ reject_form.note }}
+                        </div>
+                        <button type="submit">{% translate "Reject them" %}</button>
+                    </details>
+                </form>
+            {% endif %}
+        {% else %}
+            <p>{% translate "Nothing is proposed for this requirement." %}</p>
+        {% endif %}
+    </section>
+    <section aria-labelledby="chosen-heading">
+        {% if chosen %}
+            {% url 'matching:requirement' run.public_id requirement.key as page %}
+            {% url 'matching:review' run.public_id requirement.key as fragment %}
+            <h2 id="chosen-heading">{% translate "The passage in context" %}</h2>
+            <nav aria-label="{% translate 'Proposals' %}">
+                {% if previous %}
+                    <a href="{{ page }}?proposal={{ previous.proposal.pk }}{{ list_query }}"
+                       hx-get="{{ fragment }}?proposal={{ previous.proposal.pk }}{{ list_query }}"
+                       hx-target="#review"
+                       hx-swap="outerHTML"
+                       hx-push-url="{{ page }}?proposal={{ previous.proposal.pk }}{{ list_query }}"
+                       data-key-action="previous">{% translate "Previous proposal" %}</a>
+                {% endif %}
+                {% if following %}
+                    <a href="{{ page }}?proposal={{ following.proposal.pk }}{{ list_query }}"
+                       hx-get="{{ fragment }}?proposal={{ following.proposal.pk }}{{ list_query }}"
+                       hx-target="#review"
+                       hx-swap="outerHTML"
+                       hx-push-url="{{ page }}?proposal={{ following.proposal.pk }}{{ list_query }}"
+                       data-key-action="next">{% translate "Next proposal" %}</a>
+                {% endif %}
+            </nav>
+            {% with passage=chosen.proposal.passage %}
+                <p class="locator">
+                    <a href="{% url 'documents:detail' passage.document.public_id %}">{{ passage.document.title }}</a> · {{ passage|passage_locator }}
+                </p>
+                {% if in_context.before %}
+                    <blockquote class="context">
+                        {{ in_context.before.text|linebreaksbr }}
+                    </blockquote>
+                {% endif %}
+                <blockquote class="chosen-passage">
+                    {{ passage.text|linebreaksbr }}
+                </blockquote>
+                {% if in_context.after %}
+                    <blockquote class="context">
+                        {{ in_context.after.text|linebreaksbr }}
+                    </blockquote>
+                {% endif %}
+            {% endwith %}
+            <p>
+                {% translate "State:" %}
+                <strong>
+                    {% if chosen.verdict %}
+                        {{ chosen.verdict.label }}
+                    {% else %}
+                        {% translate "Undecided" %}
+                    {% endif %}
+                </strong>
+            </p>
+            {% if explanations %}
+                {% include "matching/_rationale.html" with proposal=chosen.proposal %}
+            {% endif %}
+            {% if can_decide %}
+                {% url 'matching:decide' run.public_id chosen.proposal.pk as decide %}
+                <form method="post"
+                      action="{{ decide }}"
+                      hx-post="{{ decide }}"
+                      hx-target="#review"
+                      hx-swap="outerHTML">
+                    {% csrf_token %}
+                    {% if show_all %}<input type="hidden" name="all" value="1">{% endif %}
+                    <details data-key-action="accept">
+                        <summary>{% translate "Accept…" %}</summary>
+                        <fieldset>
+                            <legend>{{ accept_form.evidence_examples.label }}</legend>
+                            {{ accept_form.evidence_examples }}
+                            <p class="help">
+                                {% translate "Ticked beforehand: the examples that drove this proposal. Leave every box empty to accept the passage as evidence for the requirement in general." %}
+                            </p>
+                        </fieldset>
+                        <label for="{{ accept_form.note.id_for_label }}">{{ accept_form.note.label }}</label>
+                        {{ accept_form.note }}
+                        <button type="submit"
+                                name="verdict"
+                                value="accepted">{% translate "Confirm acceptance" %}</button>
+                    </details>
+                </form>
+                <form method="post"
+                      action="{{ decide }}"
+                      hx-post="{{ decide }}"
+                      hx-target="#review"
+                      hx-swap="outerHTML">
+                    {% csrf_token %}
+                    {% if show_all %}<input type="hidden" name="all" value="1">{% endif %}
+                    <label for="{{ decide_form.note.id_for_label }}">{{ decide_form.note.label }}</label>
+                    {{ decide_form.note }}
+                    <button type="submit"
+                            name="verdict"
+                            value="rejected"
+                            data-key-action="reject">{% translate "Reject" %}</button>
+                    <button type="submit" name="verdict" value="reset" data-key-action="reset">
+                        {% translate "Reset to undecided" %}
+                    </button>
+                </form>
+            {% endif %}
+            <h3>{% translate "Decision history" %}</h3>
+            {% if history %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{% translate "When" %}</th>
+                            <th scope="col">{% translate "Reviewer" %}</th>
+                            <th scope="col">{% translate "Decision" %}</th>
+                            <th scope="col">{% translate "Evidence examples" %}</th>
+                            <th scope="col">{% translate "Note" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for decision in history %}
+                            <tr>
+                                <td>{{ decision.created_at|date:"Y-m-d H:i" }}</td>
+                                <td>{{ decision.reviewer.email }}</td>
+                                <td>{{ decision.get_verdict_display }}</td>
+                                <td>
+                                    {% for example in decision.evidence_examples.all %}
+                                        <code>{{ example.key }}</code>
+                                    {% endfor %}
+                                </td>
+                                <td>{{ decision.note }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>{% translate "No decision yet." %}</p>
+            {% endif %}
+        {% endif %}
+    </section>
+</div>

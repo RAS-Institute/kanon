@@ -1,0 +1,21 @@
+# Optional fast checks before each commit. Every hook runs a tool the project already uses,
+# from the project's own environment, so no hook code is fetched from elsewhere. The full gate
+# (`make gate`) still runs before every push.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: gitleaks
+        name: gitleaks (staged changes)
+        entry: gitleaks git --pre-commit --staged --config .gitleaks.toml --no-banner --redact
+        language: system
+        pass_filenames: false

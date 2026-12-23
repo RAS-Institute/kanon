@@ -1,0 +1,16 @@
+requirement: nis2:art21-2-h
+member_state: BG
+provisions:
+- key: bg:zks:art22-2-8
+  locator: чл. 22, ал. 2, т. 8
+  relation: implements
+  text:
+    language: bg
+    verbatim: политики и процедури относно използването на криптография и, когато е целесъобразно,
+      криптиране
+    source: bg-zks
+    source_locator: чл. 22, ал. 2, т. 8
+  summary:
+    language: en
+    text: Requires policies and procedures on the use of cryptography and, where appropriate, encryption.
+    origin: machine

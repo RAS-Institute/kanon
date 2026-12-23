@@ -1,0 +1,46 @@
+{% extends "web/base.html" %}
+{% load i18n %}
+{% block title %}
+    {% translate "Model providers" %} · Kanon
+{% endblock title %}
+{% block content %}
+    <h1>{% translate "Model providers" %}</h1>
+    {% include "ai/_nav.html" %}
+    <h2>{% translate "Residency policy" %}</h2>
+    <p>
+        {% blocktranslate with policy=policy %}The residency policy in force is <code>{{ policy }}</code>.{% endblocktranslate %}
+        {% if policy == "eu_only" %}
+            {% translate "Only providers declared local or EU can be activated or called; a provider declared outside the EU or of unknown region is refused." %}
+        {% else %}
+            {% translate "Providers of any declared region can be activated and called." %}
+        {% endif %}
+        {% translate "A provider's region is the operator's declaration: Kanon cannot check where an endpoint is hosted." %}
+    </p>
+    <h2>{% translate "Active profile per role" %}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">{% translate "Role" %}</th>
+                <th scope="col">{% translate "Model" %}</th>
+                <th scope="col">{% translate "Provider" %}</th>
+                <th scope="col">{% translate "Declared region" %}</th>
+                <th scope="col">{% translate "Dimensions" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for role, profile in active_profiles.items %}
+                <tr>
+                    <th scope="row">{{ role.label }}</th>
+                    {% if profile %}
+                        <td>{{ profile.model_name }}</td>
+                        <td>{{ profile.provider.name }}</td>
+                        <td>{{ profile.provider.get_region_display }}</td>
+                        <td>{{ profile.dimensions|default_if_none:"" }}</td>
+                    {% else %}
+                        <td colspan="4">{% translate "None active" %}</td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}

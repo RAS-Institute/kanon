@@ -1,0 +1,18 @@
+requirement: nis2:art23-4-e
+member_state: BG
+provisions:
+- key: bg:zks:art23-5-5
+  locator: чл. 23, ал. 5, т. 5
+  relation: implements
+  text:
+    language: bg
+    verbatim: в случай че до изтичане на срока по т. 4 субектът не се е справил с инцидента, същият
+      представя междинен доклад, съдържащ, доколкото е приложимо, информацията по т. 4 за справянето
+      с инцидента. Субектите представят окончателен доклад в срок до един месец от справянето с инцидента.
+    source: bg-zks
+    source_locator: чл. 23, ал. 5, т. 5
+  summary:
+    language: en
+    text: An interim report if the incident is not resolved within the month, then a final report
+      within one month of resolving it.
+    origin: machine

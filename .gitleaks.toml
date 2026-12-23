@@ -1,0 +1,29 @@
+# gitleaks configuration. The gate scans the working tree (`gitleaks dir`), which does not read
+# .gitignore, so paths that git ignores and that hold no project text are skipped here.
+title = "Kanon"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignored by git: virtual environment, tool caches, build output, the local .env file"
+paths = [
+    '''(^|/)\.git/''',
+    '''(^|/)\.venv/''',
+    '''(^|/)\.(mypy|ruff|pytest|import_linter)_cache/''',
+    '''(^|/)__pycache__/''',
+    '''(^|/)\.coverage''',
+    '''(^|/)htmlcov/''',
+    '''(^|/)(dist|build)/''',
+    '''(^|/)\.env$''',
+    '''(^|/)worktrees/''',
+]
+
+# A Kanon API token (kanon.accounts.tokens): the prefix, then 32 random bytes in URL-safe base64.
+# The default rules catch one only next to a keyword such as `Bearer`; this rule catches it alone.
+[[rules]]
+id = "kanon-api-token"
+description = "Kanon API token"
+regex = '''\b(kanon_[A-Za-z0-9_-]{43})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+keywords = ["kanon_"]

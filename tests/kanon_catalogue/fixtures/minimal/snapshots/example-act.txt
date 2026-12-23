@@ -1,0 +1,11 @@
+EXAMPLE ACT ON NETWORK RESILIENCE
+(Invented for the tests of Kanon. Not a legal act.)
+
+Article 1
+
+Each entity shall keep an up-to-date inventory of the network and information
+systems it operates, and shall review that inventory at least once a year.
+
+Article 2
+
+Each entity shall report a significant incident to the competent authority with­out undue delay.

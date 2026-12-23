@@ -1,0 +1,9 @@
+key: example-act
+kind: legal_act
+title: "Example Act on Network Resilience"
+identifier: "EXAMPLE-ACT-1"
+url: "https://example.org/example-act"
+language: en
+fetched_at: 2026-12-01
+snapshot_sha256: cd9822c8f24abe625ab7154cf3ec58f84ca1640bdd7327238dbbadf875fc89ad
+licence: "Invented for tests; no rights reserved"

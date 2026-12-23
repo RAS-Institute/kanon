@@ -1,0 +1,11 @@
+# Only what the image is built from is sent to the builder, so that no settings file, document or
+# backup lying in the checkout can end up in a layer.
+*
+!LICENSE
+!NOTICE
+!README.md
+!manage.py
+!pyproject.toml
+!src
+!uv.lock
+**/__pycache__

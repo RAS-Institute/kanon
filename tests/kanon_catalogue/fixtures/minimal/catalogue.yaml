@@ -1,0 +1,5 @@
+# A minimal catalogue bundle for the tests of kanon_catalogue. All text in it is invented.
+framework: example
+title: "Example framework (invented for tests)"
+version: "0.1"
+base_act: "EXAMPLE-ACT-1"

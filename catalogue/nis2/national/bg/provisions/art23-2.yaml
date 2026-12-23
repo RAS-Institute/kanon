@@ -1,0 +1,19 @@
+requirement: nis2:art23-2
+member_state: BG
+provisions:
+- key: bg:zks:art23-4
+  locator: чл. 23, ал. 4
+  relation: implements
+  text:
+    language: bg
+    verbatim: Съществените и важните субекти съобщават на получателите на техните услуги, които са
+      потенциално засегнати от значителна киберзаплаха, всички мерки или средства за защита, които
+      тези получатели могат да предприемат. Когато е целесъобразно, субектите уведомяват получателите
+      на техните услуги и за вида на значителна киберзаплаха.
+    source: bg-zks
+    source_locator: чл. 23, ал. 4
+  summary:
+    language: en
+    text: Entities tell the recipients potentially affected by a significant cyber threat which protective
+      measures they can take and, where appropriate, the nature of the threat.
+    origin: machine

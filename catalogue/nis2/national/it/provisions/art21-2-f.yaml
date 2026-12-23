@@ -1,0 +1,16 @@
+requirement: nis2:art21-2-f
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-f
+  locator: art. 24, comma 2, lettera f)
+  relation: implements
+  text:
+    language: it
+    verbatim: politiche e procedure per valutare l'efficacia delle misure di gestione dei rischi per
+      la sicurezza informatica
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera f)
+  summary:
+    language: en
+    text: Requires policies and procedures to assess how effective the risk-management measures are.
+    origin: machine

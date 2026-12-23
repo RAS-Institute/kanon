@@ -1,0 +1,15 @@
+requirement: nis2:art23-4-trust
+member_state: BG
+provisions:
+- key: bg:zks:art23-5-2-trust
+  locator: чл. 23, ал. 5, т. 2, последно изречение
+  relation: implements
+  text:
+    language: bg
+    verbatim: за доставчиците на удостоверителни услуги срокът по изречение първо е 24 часа
+    source: bg-zks
+    source_locator: чл. 23, ал. 5, т. 2, последно изречение
+  summary:
+    language: en
+    text: For trust service providers the time limit for the incident notification is 24 hours.
+    origin: machine

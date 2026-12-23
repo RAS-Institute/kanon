@@ -1,0 +1,27 @@
+# Python and tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.import_linter_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local configuration and data: never committed (docs/ARCHITECTURE.md constraint 11)
+.env
+.env.*
+!.env.example
+/media/
+/var/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

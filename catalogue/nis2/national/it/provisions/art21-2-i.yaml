@@ -1,0 +1,17 @@
+requirement: nis2:art21-2-i
+member_state: IT
+provisions:
+- key: it:dlgs-138-2024:art24-2-i
+  locator: art. 24, comma 2, lettera i)
+  relation: implements
+  text:
+    language: it
+    verbatim: sicurezza e affidabilità del personale, politiche di controllo dell'accesso e gestione
+      dei beni e degli assetti
+    source: it-nis-decree
+    source_locator: art. 24, comma 2, lettera i)
+  summary:
+    language: en
+    text: Requires security and reliability of staff, access control policies and management of goods
+      and assets.
+    origin: machine
