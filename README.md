@@ -24,9 +24,12 @@ Nobody has measured how well it ranks passages.
 [catalogue/nis2](catalogue/nis2) holds prototype content: Article 21(2)(a) to (j) and the reporting
 obligations of Article 23, a selection of ENISA's examples of evidence, and the provisions of
 Bulgaria and Italy. A machine extracted it from the official texts. The quotations are checked
-against the stored sources, but **no person has validated** which provision implements which
-requirement, and Kanon shows every record as unvalidated. [evaluation/corpus](evaluation/corpus)
-holds synthetic documents to try it with.
+against the stored sources. RAS Institute has reviewed and validated the legal content of the
+**Bulgarian layer**: which provision implements which requirement. No person has validated the
+Italian layer or the EU requirements and examples yet. This review is not stored in the catalogue
+files, so your installation shows every record, Bulgarian ones included, as unvalidated until a
+validator accepts it there. [evaluation/corpus](evaluation/corpus) holds synthetic documents to try
+it with.
 
 ## Running it locally
 

@@ -52,7 +52,9 @@ Not in 0.1:
 Also:
 
 - The NIS2 catalogue and its Bulgarian and Italian layers were extracted by a machine from the
-  official texts. No person has validated them, and Kanon shows every record as unvalidated.
+  official texts. RAS Institute has since reviewed and validated the legal content of the Bulgarian
+  layer; no person has validated the rest. An installation shows every record as unvalidated until
+  a validator accepts it there.
 - The quality of the ranking has not been measured against labels that people made.
 - Evaluations do not use national layers, so their figures are for the requirements' own text and
   examples.
